@@ -85,7 +85,7 @@
   display: flex; gap: 20px; align-items: center; justify-content: space-between;
   padding: clamp(19px, 3.5vw, 38px); border-radius: 17px; border: 1px solid var(--line); background: var(--present-soft);
 }
-.home-practice__inner p:last-child { max-width: 68ch; margin-top: 12px; color: var(--text-dim); line-height: 1.55; }
+.home-practice__description { max-width: 68ch; margin-top: 12px; color: var(--text-dim); line-height: 1.55; }
 .home-practice__num { flex-shrink: 0; color: var(--home-accent); font: 800 clamp(2.2rem, 6vw, 4.5rem)/1 var(--f-display); letter-spacing: -.06em; }
 .home-practice__num span { display: block; font: .8rem var(--f-mono); letter-spacing: .08em; text-align: right; margin-top: 6px; }
 .home-footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 35px; }

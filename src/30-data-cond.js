@@ -3,71 +3,45 @@
    Цвет кодирует реальность: бирюза — реально, перивинкл —
    воображаемое настоящее, охра — воображаемое прошлое.
    ═══════════════════════════════════════════════════════════ */
-const CF = { W: 500, H: 168 };
-
-/* одна строка «если → то» с пилюлей «о чём речь» и шагом назад */
+/* Обычный текст переносится внутри схемы и остаётся читаемым на телефоне. */
 function condFig(o) {
-  const pillW = Math.max(150, o.about.length * 7.4 + 34);
-  const step = o.step
-    ? `<path class="ln-z" style="stroke:var(--zone)" d="M 46 40 V 56" marker-end="url(#cah)"/>
-       <text class="cf-step" x="58" y="53">${o.step}</text>`
-    : `<text class="cf-step" x="22" y="53">${o.nostep || ''}</text>`;
-  return `<svg viewBox="0 0 ${CF.W} ${CF.H}" role="img" aria-label="Схема: ${o.about}, если ${o.ifPart}, то ${o.mainPart}">
-    <rect x="20" y="10" width="${pillW}" height="26" rx="13" style="fill:var(--zone-soft);stroke:var(--zone);stroke-width:1.4"/>
-    <text class="cf-pill" x="${20 + pillW / 2}" y="27" text-anchor="middle">${o.about}</text>
-    ${step}
-    <rect class="cf-box" x="20" y="58" width="206" height="54" rx="12"/>
-    <text class="cf-lbl" x="32" y="76">IF</text>
-    <text class="cf-form" x="123" y="97" text-anchor="middle">${o.ifPart}</text>
-    <path class="ln-z" style="stroke:var(--zone)" d="M 228 85 H 262" marker-end="url(#cah)"/>
-    <text class="cf-step" x="245" y="77" text-anchor="middle">то</text>
-    <rect class="cf-box" x="274" y="58" width="206" height="54" rx="12"/>
-    <text class="cf-lbl" x="286" y="76">ГЛАВНАЯ ЧАСТЬ</text>
-    <text class="cf-form" x="377" y="97" text-anchor="middle">${o.mainPart}</text>
-    <text class="cf-ex" x="250" y="140" text-anchor="middle">${o.ex}</text>
-    <defs><marker id="cah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-  </svg>`;
+  return `<div class="condition-map" role="group" aria-label="${o.about}">
+    <p class="condition-map__about">${o.about}</p>
+    ${(o.step || o.nostep) ? `<p class="condition-map__step">${o.step || o.nostep}</p>` : ''}
+    <div class="condition-map__row">
+      <div class="condition-map__part"><span class="eyebrow">${o.ifLabel || 'Если'}</span><p>${o.ifPart}</p></div>
+      <span class="condition-map__arrow" aria-hidden="true">→</span>
+      <div class="condition-map__part"><span class="eyebrow">${o.mainLabel || 'То'}</span><p>${o.mainPart}</p></div>
+    </div>
+    <p class="condition-map__example" lang="en">${o.ex}</p>
+  </div>`;
 }
 
 /* смешанный тип: две половины из разных времён */
 function mixedFig() {
-  return `<svg viewBox="0 0 500 196" role="img" aria-label="Смешанный тип: условие в прошлом, результат в настоящем, и обратный вариант">
-    <text class="cf-lbl" x="20" y="18">ВАРИАНТ 1 · ПРОШЛОЕ ⟶ НАСТОЯЩЕЕ</text>
-    <rect class="cf-box" x="20" y="26" width="206" height="44" rx="11"/>
-    <text class="cf-form" x="123" y="54" text-anchor="middle">if + had + V3</text>
-    <path class="ln-z" style="stroke:var(--zone)" d="M 228 48 H 262" marker-end="url(#cah2)"/>
-    <rect class="cf-box" x="274" y="26" width="206" height="44" rx="11"/>
-    <text class="cf-form" x="377" y="54" text-anchor="middle">would + V</text>
-    <text class="cf-ex" x="20" y="88">If I had studied medicine, I would be a doctor now.</text>
-
-    <line x1="20" y1="104" x2="480" y2="104" style="stroke:var(--line)"/>
-
-    <text class="cf-lbl" x="20" y="126">ВАРИАНТ 2 · НАСТОЯЩЕЕ ⟶ ПРОШЛОЕ</text>
-    <rect class="cf-box" x="20" y="134" width="206" height="44" rx="11"/>
-    <text class="cf-form" x="123" y="162" text-anchor="middle">if + V2</text>
-    <path class="ln-z" style="stroke:var(--zone)" d="M 228 156 H 262" marker-end="url(#cah2)"/>
-    <rect class="cf-box" x="274" y="134" width="206" height="44" rx="11"/>
-    <text class="cf-form" x="377" y="162" text-anchor="middle">would have + V3</text>
-    <defs><marker id="cah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-  </svg>`;
+  return condFig({about:'ВАРИАНТ 1 · ПРОШЛОЕ → НАСТОЯЩЕЕ',
+    ifPart:'if + had + третья форма глагола',mainPart:'would + глагол без изменений',
+    ex:'If I had studied medicine, I would be a doctor now.'}) +
+    condFig({about:'ВАРИАНТ 2 · НАСТОЯЩЕЕ → ПРОШЛОЕ',
+      ifPart:'if + вторая форма глагола',mainPart:'would have + третья форма глагола',
+      ex:'If I weren’t so shy, I would have asked her out.'});
 }
 
 const CDRAW = {
   'zero': () => condFig({ about: 'ВСЕГДА, БЕЗ ИСКЛЮЧЕНИЙ', nostep: 'шага назад нет — обе части в настоящем',
     ifPart: 'if + Present Simple', mainPart: 'Present Simple', ex: 'If you heat water, it boils.' }),
   'first': () => condFig({ about: 'ГОВОРИМ ПРО БУДУЩЕЕ', step: 'шаг назад → настоящее',
-    ifPart: 'if + Present Simple', mainPart: 'will + V', ex: 'If it rains, I will stay at home.' }),
+    ifPart: 'if + Present Simple', mainPart: 'will + глагол без изменений', ex: 'If it rains, I will stay at home.' }),
   'second': () => condFig({ about: 'ГОВОРИМ ПРО НАСТОЯЩЕЕ', step: 'шаг назад → прошедшее',
-    ifPart: 'if + Past Simple', mainPart: 'would + V', ex: 'If I had money, I would buy a house.' }),
+    ifPart: 'if + Past Simple', mainPart: 'would + глагол без изменений', ex: 'If I had money, I would buy a house.' }),
   'third': () => condFig({ about: 'ГОВОРИМ ПРО ПРОШЕДШЕЕ', step: 'шаг назад → предпрошедшее',
-    ifPart: 'if + had + V3', mainPart: 'would have + V3', ex: 'If I had known, I would have come.' }),
+    ifPart: 'if + had + третья форма глагола', mainPart: 'would have + третья форма глагола', ex: 'If I had known, I would have come.' }),
   'mixed': () => mixedFig(),
   'inversion': () => condFig({ about: 'IF УБИРАЕМ СОВСЕМ', nostep: 'вперёд выходит were / had / should',
-    ifPart: 'Had + подлежащее + V3', mainPart: 'would have + V3', ex: 'Had I known, I would have helped.' }),
+    ifPart: 'Had + тот, о ком говорим + третья форма глагола', mainPart: 'would have + третья форма глагола', ex: 'Had I known, I would have helped.' }),
   'wish': () => condFig({ about: 'ЖАЛЬ, ЧТО…', step: 'тот же шаг назад',
-    ifPart: 'wish + V2 / had + V3', mainPart: '— главной части нет', ex: 'I wish I had studied more.' })
+    ifLabel:'После wish',mainLabel:'По-русски',
+    ifPart: 'про сейчас — вторая форма глагола; про прошлое — had + третья форма глагола', mainPart: 'Жаль, что всё иначе', ex: 'I wish I had studied more.' })
 };
 
 /* ═══════════════════════════════════════════════════════════
@@ -109,7 +83,7 @@ const C = [
 },
 {
   id: 'first', zone: 'real', level: 1, idx: 2,
-  name: 'First Conditional', core: 'if + Present, will + V',
+  name: 'First Conditional', core: 'if + Present, will + глагол без изменений',
   thesis: 'Реально — и это про будущее',
   short: 'Первый',
   mxEx: "If it rains, I'll stay at home.",
@@ -136,7 +110,7 @@ const C = [
 },
 {
   id: 'second', zone: 'unreal', level: 2, idx: 3,
-  name: 'Second Conditional', core: 'if + V2, would + V',
+  name: 'Second Conditional', core: 'if + вторая форма глагола, would + глагол без изменений',
   thesis: 'Два «бы» — и речь про сейчас',
   short: 'Второй',
   mxEx: 'If I had money, I would buy a house.',
@@ -165,7 +139,7 @@ const C = [
 },
 {
   id: 'third', zone: 'pastc', level: 2, idx: 4,
-  name: 'Third Conditional', core: 'if + had + V3, would have + V3',
+  name: 'Third Conditional', core: 'if + had + третья форма глагола, would have + третья форма глагола',
   thesis: 'Два «бы» — но поезд ушёл',
   short: 'Третий',
   mxEx: 'If I had known, I would have come.',
@@ -199,9 +173,9 @@ const C = [
   lead: 'Смешанный тип появляется, когда <b>условие и результат живут в разных временах</b>. Чаще всего ошибка была в прошлом, а расплачиваемся мы за неё прямо сейчас.',
   blocks: [
     { kind: 'key', h: 'Вариант 1 · прошлое → настоящее',
-      p: '<span class="mono">If I <b>had studied</b> medicine, I <b>would be</b> a doctor now.</span><br>Условие в прошлом (не выучился), результат в настоящем (не врач). Формула: <span class="mono">if + had + V3, would + V</span>.<br>Слово <span class="mono">now</span> в конце почти всегда выдаёт именно этот вариант.' },
+      p: '<span class="mono">If I <b>had studied</b> medicine, I <b>would be</b> a doctor now.</span><br>Условие в прошлом (не выучился), результат в настоящем (не врач). Формула: <span class="mono">if + had + третья форма глагола, would + глагол без изменений</span>.<br>Слово <span class="mono">now</span> в конце почти всегда выдаёт именно этот вариант.' },
     { kind: 'plain', h: 'Вариант 2 · настоящее → прошлое',
-      p: '<span class="mono">If I <b>weren\'t</b> so shy, I <b>would have asked</b> her out.</span><br>Постоянное свойство (стеснительный вообще), последствие в прошлом (не позвал). Формула: <span class="mono">if + V2, would have + V3</span>.' },
+      p: '<span class="mono">If I <b>weren\'t</b> so shy, I <b>would have asked</b> her out.</span><br>Постоянное свойство (стеснительный вообще), последствие в прошлом (не позвал). Формула: <span class="mono">if + вторая форма глагола, would have + третья форма глагола</span>.' },
     { kind: 'plain', h: 'Как распознать',
       p: 'Посмотрите на каждую половину по отдельности и определите, к какому времени она относится. Если времена не совпали — перед вами смешанный тип. Никакой отдельной формулы запоминать не нужно.' }
   ],
@@ -215,7 +189,7 @@ const C = [
 },
 {
   id: 'inversion', zone: 'unreal', level: 3, idx: 6,
-  name: 'Инверсия без if', core: 'Were / Had / Should + подлежащее',
+  name: 'Инверсия без if', core: 'Were / Had / Should + тот, о ком говорим',
   thesis: 'Убираем if — поднимаем глагол',
   short: 'Инверсия',
   mxEx: 'Had I known, I would have helped.',
@@ -241,7 +215,7 @@ const C = [
 },
 {
   id: 'wish', zone: 'pastc', level: 3, idx: 7,
-  name: 'I wish / If only', core: 'wish + V2 / had + V3',
+  name: 'I wish / If only', core: 'wish + вторая форма глагола / had + третья форма глагола',
   thesis: 'Тот же шаг назад, только без if',
   short: 'I wish',
   mxEx: 'I wish I had studied more.',
@@ -296,8 +270,8 @@ const CDUELS = [
   },
   {
     q: 'I wish + прошедшее или предпрошедшее?',
-    a: { z: 'unreal', n: 'wish + V2 · про сейчас', en: 'I wish I <i class="v">spoke</i> French.', ru: 'Жаль, что я не говорю по-французски.', why: 'Не говорю прямо сейчас. Один шаг назад — как во втором типе.' },
-    b: { z: 'pastc', n: 'wish + had + V3 · про тогда', en: 'I wish I <i class="v">had learnt</i> French.', ru: 'Жаль, что я не выучил французский.', why: 'Не выучил тогда, в прошлом. Два шага назад — как в третьем типе.' },
+    a: { z: 'unreal', n: 'wish + вторая форма глагола · про сейчас', en: 'I wish I <i class="v">spoke</i> French.', ru: 'Жаль, что я не говорю по-французски.', why: 'Не говорю прямо сейчас. Один шаг назад — как во втором типе.' },
+    b: { z: 'pastc', n: 'wish + had + третья форма глагола · про тогда', en: 'I wish I <i class="v">had learnt</i> French.', ru: 'Жаль, что я не выучил французский.', why: 'Не выучил тогда, в прошлом. Два шага назад — как в третьем типе.' },
     r: 'Та же лестница, что и в условных: сожаление о настоящем опускается на один шаг, о прошлом — на два.'
   }
 ];

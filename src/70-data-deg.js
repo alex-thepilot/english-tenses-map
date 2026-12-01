@@ -216,7 +216,7 @@ const D = [
       p: '<span class="mono">happy → happier → the happiest</span><br><span class="mono">easy → easier → the easiest</span><br><span class="mono">busy → busier → the busiest</span>' },
     { kind: 'plain', h: 'Остальные двусложные — на слух',
       p: 'У <span class="mono">clever, quiet, simple, narrow</span> правильны оба варианта: <span class="mono">cleverer</span> и <span class="mono">more clever</span>, <span class="mono">quieter</span> и <span class="mono">more quiet</span>. Если сомневаетесь, <span class="mono">more</span> надёжнее — он не подведёт.' },
-    { kind: 'plain', h: 'Слова на -ful, -ous, -ing, -ed',
+    { kind: 'plain', h: 'Слова с окончаниями -ful, -ous, -ing и -ed',
       p: 'Они почти всегда берут more: <span class="mono">careful, famous, boring, tired</span> → <span class="mono">more famous</span>, <span class="mono">more tired</span>. Окончание у них звучит хуже всего.' },
     { kind: 'trap', h: 'Ловушка: happyer',
       p: '<span class="mono no">happyer</span>, <span class="mono no">the happyest</span> → <span class="mono yes">happier</span>, <span class="mono yes">the happiest</span><br>Y перед окончанием всегда превращается в i.' }

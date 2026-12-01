@@ -28,8 +28,48 @@
 /* Класс ставится только на фразы, которые целиком помещаются в колонку. */
 .typography-keep { white-space: nowrap; }
 
+/* Полные объяснения форм глагола требуют места вместо коротких обозначений. */
+.verb-form-guide { margin-top: 28px; }
+.verb-form-guide p + p { margin-top: 12px; }
+#mxout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+#mxout .build { min-width: 0; justify-content: flex-start; }
+#mxout .build span { white-space: normal; max-width: 100%; }
+.mx-c { min-width: 0; }
+.mx-c i, .mx-r span { line-height: 1.5; }
+:is(#tab-tenses, #tab-cond, #tab-passive) .level h2 code {
+  flex-basis: 100%; font: 500 1rem/1.6 var(--f-body);
+}
+:is(#t-sheet, #c-sheet, #v-sheet) td.fm code { white-space: normal; }
+
+.condition-map { display: grid; gap: 12px; padding: 16px 8px; }
+.condition-map + .condition-map { border-top: 1px solid var(--line); }
+.condition-map__about { color: var(--zone); font-weight: 600; }
+.condition-map__step { color: var(--text-dim); font-size: .9rem; }
+.condition-map__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px; align-items: stretch;
+}
+.condition-map__part {
+  min-width: 0; padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--surface);
+}
+.condition-map__part p { margin-top: 8px; }
+.condition-map__arrow { align-self: center; color: var(--zone); font-size: 1.4rem; }
+.condition-map__example { font-size: .94rem; color: var(--text-dim); }
+#tab-futureplans .level h2 code { flex-basis:100%;font:500 1rem/1.6 var(--f-body); }
+#tab-usedto .level h2 code { flex-basis:100%;font:500 1rem/1.6 var(--f-body); }
+#tab-ability .level h2 code { flex-basis:100%;font:500 1rem/1.6 var(--f-body); }
+#uBuild .seg button { max-width:100%; }
+#uBuild .seg button i { overflow-wrap:break-word; }
+.future-plan-links { margin-top:24px;color:var(--text-dim); }
+
 @media (max-width: 760px) {
   .steps { grid-template-columns: minmax(0, 1fr); }
+  #mxout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .condition-map__row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .condition-map__arrow { justify-self: center; transform: rotate(90deg); }
 }
 @media (max-width: 720px) {
   .duel__b { grid-template-columns: minmax(0, 1fr); }

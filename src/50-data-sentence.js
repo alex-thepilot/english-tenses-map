@@ -120,7 +120,7 @@ const S = [
     { kind: 'key', h: 'Глагол занял ячейку — be уже не нужен',
       p: 'В одной ячейке помещается только один глагол. Раз там уже стоит <span class="mono">like</span>, для <span class="mono">am</span> места не остаётся.<br><span class="mono no">I am like coffee</span> → <span class="mono yes">I like coffee</span><br><span class="mono no">She is work in a bank</span> → <span class="mono yes">She works in a bank</span><br>Это самая частая ошибка русскоговорящих — стоит проверять её в каждом предложении.' },
     { kind: 'plain', h: 'А как же I am working?',
-      p: 'Не путайте с Continuous. Там <span class="mono">am</span> работает помощником времени, и смысловой глагол обязательно стоит с <span class="mono">-ing</span>: <span class="mono">I am working</span> — «я работаю прямо сейчас». Голый глагол после am невозможен: <span class="mono no">I am work</span>.' },
+      p: 'Не путайте с Continuous. Там <span class="mono">am</span> работает помощником времени, и смысловой глагол обязательно стоит с окончанием <span class="mono">-ing</span>: <span class="mono">I am working</span> — «я работаю прямо сейчас». Голый глагол после am невозможен: <span class="mono no">I am work</span>.' },
     { kind: 'plain', h: 'Форма глагола зависит от времени',
       p: '«Я работаю / работал / буду работать» → <span class="mono">I work / worked / will work</span>. Какое время выбрать по смыслу, разбираем дальше — на вкладке «Времена».<br><a class="goto" href="#t-hero">Перейти к временам →</a>' }
   ],

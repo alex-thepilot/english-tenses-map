@@ -1,5 +1,5 @@
 const VLEVELS = [
-  { n: 1, title: 'Что с ним сделали?', code: 'be + V3', ru: 'Основа',
+  { n: 1, title: 'Что с ним сделали?', code: 'be + третья форма глагола', ru: 'Основа',
     txt: 'Выберите, про кого или про что говорите, и соберите фразу в настоящем, прошедшем или будущем.' },
   { n: 2, title: 'Нет, вопрос и автор', code: 'not · ? · by', ru: 'Собираем фразу',
     txt: 'Переставьте помощника для вопроса, добавьте not для отрицания или назовите того, кто это сделал.' },
@@ -39,7 +39,7 @@ const V = [
     lead: 'Берём одну комнату. «Её убирают каждый день» — <b>is cleaned</b>. «Её убрали вчера» — <b>was cleaned</b>. «Её уберут завтра» — <b>will be cleaned</b>.',
     blocks: [
       { kind: 'key', h: 'Подберите be под время и количество', p: 'С одной комнатой <b>is / was</b>, с несколькими <b>are / were</b>. С <b>I</b> сейчас будет <b>am</b>, в прошлом <b>was</b>. С <b>you</b> — <b>are / were</b>. Для будущего у всех одна связка <b>will be</b>.' },
-      { kind: 'trap', h: 'Берём третье слово в ряду', p: 'У обычных глаголов подойдёт форма с <b>-ed</b>: <b>cleaned</b>, <b>invited</b>. У неправильных берём третью форму: <b>write — wrote — written</b>, <b>send — sent — sent</b>, <b>break — broke — broken</b>.' }
+      { kind: 'trap', h: 'Берём третье слово в ряду', p: 'У обычных глаголов подойдёт форма с окончанием <b>-ed</b>: <b>cleaned</b>, <b>invited</b>. У неправильных берём третью форму: <b>write — wrote — written</b>, <b>send — sent — sent</b>, <b>break — broke — broken</b>.' }
     ],
     forms: { p: 'The room <b>will be cleaned</b>.', n: 'The room <b>won’t be cleaned</b>.', q: '<b>Will</b> the room <b>be cleaned</b>?' },
     markers: ['every day', 'yesterday', 'tomorrow'],
@@ -103,7 +103,7 @@ const V = [
   },
   {
     id: 'v-extra', zone: 'future', level: 3, idx: 6, short: 'Другие формы',
-    name: 'Прямо сейчас, уже и можно', core: 'is being · has been · can be + V3',
+    name: 'Прямо сейчас, уже и можно', core: 'is being · has been · can be + третья форма глагола',
     thesis: 'Смысл подсказывает, каким будет be',
     lead: 'Возьмём одну посылку. Её доставляют сейчас — <b>is being delivered</b>. Уже доставили — <b>has been delivered</b>. Могут доставить — <b>can be delivered</b>.',
     blocks: [

@@ -1,0 +1,98 @@
+function usedToQuestions(block) {
+  return block.trim().split('\n').map(line=>{
+    const cells=line.trim().split('|');
+    if(cells.length!==7||cells.some(cell=>!cell))throw new Error('Проверь задание про used to: '+line);
+    const [sentence,answer,why,first,firstWhy,second,secondWhy]=cells;
+    return Q(sentence,['+'+answer,why],[first,firstWhy],[second,secondWhy]);
+  });
+}
+
+const USED_TO_DRILLS = {
+  'u-past':usedToQuestions(`
+    Футбол был частью моей прежней жизни. I used to ___ football.|play|После used to про прежнюю жизнь берём play без изменений.|playing|Здесь не про привыкание. После used to нужен play.|played|Прошлую привычку уже обозначили через used to. Play оставляем без изменений.
+    Раньше она жила здесь. She ___ live here.|used to|Used to показывает прежнее место жительства, которое изменилось.|is used to|После is used to было бы living: она привыкла здесь жить. Это другой смысл.|uses to|Для этой прежней ситуации нужна готовая связка used to.
+    Раньше мы не пили кофе. We didn’t ___ drink coffee.|use to|После didn’t пишем use to, без последней d.|used to|В учебном написании после didn’t используем use to.|get used to|Get used to говорило бы о привыкании, а дальше понадобилось бы drinking.
+    Ты раньше играл в этой команде? ___ you use to play for this team?|Did|Вопрос о прежнем занятии строим через Did и use to.|Are|Are you used to playing — другой вопрос: привычно ли тебе играть. Здесь дано use to play.|Do|Used to про прежнюю жизнь спрашиваем через Did.
+    Что подразумевает I used to work with him?|Раньше работали вместе, сейчас эта ситуация изменилась|Used to относится к названной работе. Общаться и дружить можно и сейчас.|Я больше никогда не буду с ним разговаривать|Used to не запрещает дальнейшее общение и не сообщает таких намерений.|Я прямо сейчас привыкаю к работе с ним|Это было бы про getting used to, а здесь прежняя работа.
+    Значит ли I used to play football, что вернуться к футболу нельзя?|Нет, форма не даёт обещания о всём будущем|Она выделяет прежнее занятие и нынешнюю разницу. О решении никогда не возвращаться нужно сказать отдельно.|Да, это обещание никогда больше не играть|Used to само по себе такого обещания не даёт.|Нет, потому что фраза означает, что я играю прямо сейчас|Фраза относится к прежнему занятию, а не к текущему матчу.
+    Раньше мы были соседями. We used to ___ neighbours.|be|После used to ставим be без изменений.|were|Для этой сборки нужна форма be, а не were.|being|О прежней ситуации здесь говорим used to be.
+    I played football yesterday само по себе сообщает…|О вчерашней игре, без обязательного вывода о нынешней привычке|Можно и продолжать заниматься футболом. Фраза сама этого не решает.|Что футбол навсегда закончился для меня|Такого значения у одного сообщения о вчерашней игре нет.|Что я постепенно привыкаю к футболу|Для привыкания нужна другая связка: get used to.
+    Вчера была одна покупка куртки. I ___ a jacket yesterday.|bought|Рассказываем об одной покупке: bought. Used to здесь не нужно.|used to buy|Это представило бы покупку как прежнее регулярное занятие. Здесь сказано об одной покупке.|am used to buying|Это «я привык покупать». Здесь сообщаем о вчерашней покупке.
+    Можно ли Past Simple рассказывать о повторявшемся занятии?|Да: I played football every Sunday when I was at school.|Past Simple тоже бывает про регулярность. Used to специально подчёркивает прежний порядок жизни.|Нет, только об одном действии|С every Sunday можно описать повторявшееся занятие через played.|Да, но только если добавить am перед played|Am played так не собирается. Нужен просто played.
+  `),
+  'u-state':usedToQuestions(`
+    Ночные смены для меня уже привычны. I ___ used to working at night.|am|С I берём am. Здесь сообщаем, что ночная работа уже привычна.|is|С I нужен am.|do|Эту связку собираем через am, а не do.
+    Она привыкла к холоду. She ___ used to the cold.|is|С she берём is, затем used to и то, к чему привыкла.|are|С she нужен is.|does|Does здесь не заменяет is.
+    Мы не привыкли к шуму. We ___ used to the noise.|aren’t|С we используем are и добавляем not: aren’t used to.|don’t|Для этой связки нужно aren’t. Do не добавляем.|isn’t|С we нужен aren’t.
+    Тебе уже привычен новый график? ___ you used to the new schedule?|Are|Are ставим перед you. Спрашиваем о привычном сейчас.|Do|В этой связке вопрос строит are.|Did|Для вопроса через did понадобилось бы get: Did you get used to…?
+    Тогда этот шум был для меня привычным. I ___ used to the noise.|was|Was показывает привычное положение дел в тот прошлый период.|am|Am сообщало бы о привычном сейчас. Здесь спрашиваем про тогда.|did|Did used to the noise так не собирается.
+    К следующему месяцу график уже будет привычным. I will ___ used to it by next month.|be|После will ставим be. Говорим о привычном положении к будущему сроку.|am|После will нужна форма be.|was|Was относится к прошлому и не подходит после will.
+    I’m used to the noise означает, что шум мне обязательно нравится?|Нет, привычное не обязательно нравится|Человек сообщает, что ситуация ему уже знакома. Любить шум не требуется.|Да, used to означает любовь к чему-то|Связка означает привычность, а не любовь.|Нет, потому что я ещё только начинаю привыкать|I’m used to говорит об уже привычном. Процесс был бы I’m getting used to.
+    Они привыкли рано вставать. They are used to ___ up early.|getting|После are used to объясняем, к чему привыкли: getting up early.|get|В этой связке нужен getting с окончанием -ing.|got|Got не подходит после are used to для этого смысла.
+    Где человек говорит об уже привычном сейчас?|I am used to living alone.|Am used to living сообщает, что жить одному уже привычно.|I used to live alone.|Это прежняя ситуация: раньше жил один.|I am getting used to living alone.|Это процесс: ещё привыкаю жить один.
+    Какой помощник нужен для отрицания I am used to it?|Дополнительный не нужен: I am not used to it.|После уже имеющегося am ставим not.|Don’t: I don’t am used to it.|Don’t к am не добавляем.|Didn’t: I didn’t am used to it.|Для этой фразы достаточно am not. Did здесь не нужен.
+  `),
+  'u-get':usedToQuestions(`
+    Я освоился с ночными сменами. I ___ used to working at night.|got|Got — форма get для прошлого. Выделяем, что привыкание произошло.|am|Am used to — тоже возможная фраза «я привык», но она сообщает о привычном сейчас. Здесь просим рассказать о произошедшем изменении.|was getting|Was getting показывало бы процесс в прошлом, а не сообщало, что человек освоился.
+    Get — как будто получаем привычку. Как перевести get used to целиком?|Привыкнуть, освоиться|«Получаем привычку» — подсказка для памяти. Обычный перевод связки — «привыкнуть».|Получить использованный предмет|Здесь used to — часть выражения о привыкании.|Навсегда прекратить общение|Связка get used to не означает прекращение общения.
+    Она привыкла к холодной погоде через месяц. She got used to ___ weather.|cold|После got used to можно назвать то, к чему привыкла: cold weather.|be cold|Эти слова здесь так не собираются.|was cold|После got used to здесь нужно название погоды, а не was cold.
+    Ты к этому привыкнешь. You will ___ used to it.|get|После will берём get без изменений.|got|После will нужна форма get, а не got.|getting|Для процесса понадобилось бы be getting. Здесь просим «привыкнешь»: will get.
+    Я обычно быстро привыкаю к новым местам. I ___ used to new places quickly.|get|Говорим о том, что обычно происходит: I get used to.|got|Got сообщало бы о прошлом. Здесь речь об обычной способности быстро освоиться.|am get|Am get так не собирается.
+    Я так и не привык к шуму. I didn’t ___ used to the noise.|get|После didn’t берём get без изменений. Used to оставляем целиком.|got|После didn’t нужен get, а не got.|getting|Для этой сборки нужен get без окончания -ing.
+    Ты освоился с новым графиком? Did you get ___ the new schedule?|used to|Сохраняем связку get used to. После did меняется get, а used to остаётся.|use to|В get used to слово used здесь не теряет d после did.|using to|Get using to не означает «привыкнуть» в этой сборке.
+    В чём разница I got used to it и I am used to it?|Первая выделяет произошедшее привыкание, вторая — привычное положение сейчас|По-русски обе могут переводиться как «я привык». Акцент отличается.|Первая всегда неправильная|Got used to правильно сообщает о привыкании в прошлом.|Вторая обязательно означает «раньше делал, сейчас нет»|Это значение used to с глаголом без изменений, а не am used to it.
+    Нужно ли после get used to обязательно называть действие?|Нет: можно get used to the noise или get used to it.|После to можно назвать вещь или ситуацию либо сказать it.|Да, иначе фраза всегда неправильная|The noise и it подходят без отдельного действия.|Нет, потому что после этой связки вообще нельзя действие|Можно: get used to working at night. К глаголу добавляем окончание -ing.
+    Она привыкла жить в большом городе. She got used to ___ in a big city.|living|После got used to действие называем через living с окончанием -ing.|live|Для этой связки нужен living.|lived|Lived здесь не подходит после got used to.
+  `),
+  'u-process':usedToQuestions(`
+    Я ещё привыкаю к работе по ночам. I am ___ used to working at night.|getting|Getting показывает сам процесс привыкания.|get|После am для такого процесса нужен getting.|got|Am got так не собирается.
+    В тот период я привыкал к графику. I ___ getting used to the schedule.|was|С I в прошлом берём was, затем getting used to.|were|С I в этой фразе нужен was.|did|Did getting used to так не собирается.
+    Мы тогда привыкали к жизни за границей. We ___ getting used to living abroad.|were|С we в прошлом берём were, затем getting used to.|was|С we нужен were.|are|Are отнесло бы процесс к настоящему, а здесь спрашиваем о прошлом периоде.
+    Первую неделю я буду привыкать к новой работе. I will ___ getting used to the new job.|be|Для будущего процесса ставим will be, затем getting used to.|am|После will нужна форма be.|was|Was не подходит после will.
+    I was getting used to it обязательно означает, что я полностью привык?|Нет, фраза показывает процесс в тот период|Получилось ли полностью освоиться, нужно понять из дальнейшего рассказа.|Да, процесс обязательно завершился|Само was getting used to этого не обещает.|Нет, потому что фраза всегда про сейчас|Was относит процесс к прошлому.
+    Какое слово показывает привыкание в I am getting used to working at night?|Getting|Getting — сам процесс привыкания. Working объясняет, к чему привыкаем.|Working|Working здесь называет ночную работу, а не процесс привыкания.|Night|Night означает «ночь». Процесс привыкания показывает getting.
+    Я к этому не привыкаю. I am ___ getting used to it.|not|Not ставим после am. Дальше getting used to остаётся.|don’t|Don’t к am не добавляем.|didn’t|В этой настоящей сборке нужен am not.
+    Ты постепенно осваиваешься? ___ you getting used to it?|Are|Are выходит перед you, затем getting used to.|Do|Для этой сборки вопрос строит are.|Did|Для прошлого процесса было бы Were you getting used to it?
+    Ты тогда привыкал к этому? ___ you getting used to it?|Were|Про прошлый период с you спрашиваем через were.|Was|С you нужен were.|Did|В этой сборке нужен were перед you getting.
+    «Я привыкну» и «я буду привыкать» передаются как…|I’ll get used to it. / I’ll be getting used to it.|Первая выделяет будущее освоение, вторая — будущий процесс привыкания.|I’ll got used to it. / I’ll am getting used to it.|После will нельзя ставить got или am. Нужны get либо be getting.|I used to it. / I getting used to it.|В этих вариантах не хватает нужных помощников или get.
+  `),
+  'u-ending':usedToQuestions(`
+    Прежняя жизнь: I used to ___ at night.|work|После used to про прежнюю работу берём work без изменений.|working|Это было бы окончание для другой связки, например am used to working.|worked|В этой сборке нужен work без изменений.
+    Уже привычно: I am used to ___ at night.|working|После am used to действие называем через working с окончанием -ing.|work|Здесь не used to work про прежнюю жизнь. Нужен working.|worked|Worked не подходит после am used to для этого смысла.
+    Освоился: I got used to ___ up early.|getting|После got used to используем getting up: к этому действию привыкли.|get|После got used to здесь нужен getting.|got|Два got в такой сборке не передают нужный смысл.
+    Ещё привыкаю: I am getting used to ___ alone.|living|Living объясняет, к чему привыкаю: к жизни одному.|live|После getting used to для действия нужен living.|lived|Lived здесь не подходит после getting used to.
+    К чему привык? I’m used to ___.|the noise|Можно просто назвать то, к чему привык: the noise.|work at night|Если здесь называем действие, нужно working at night.|get up early|Для действия в этой связке нужно getting up early.
+    I am used to working at night означает, что привыкание ещё идёт?|Нет, ночная работа уже привычна|Working называет действие, к которому привык. Для процесса привыкания нужно getting.|Да, любое окончание -ing означает привыкание|Нужно смотреть, какое слово стоит с окончанием -ing. Здесь getting нет.|Нет, потому что человек уже не работает по ночам|Фраза этого не сообщает. Прежняя работа была бы I used to work at night.
+    Раньше вставал рано. I used to ___ up early.|get|После used to про прежнюю жизнь берём get без изменений.|getting|Getting up понадобилось бы после am used to или get used to.|got|После used to здесь нужен get.
+    Я привык к нему. I am used to ___.|him|Можно назвать человека через him. Отдельное действие не требуется.|he|После to для «к нему» нужен him.|his|His означало бы «его» перед названием вещи. Здесь нужно him.
+    В I am getting used to getting up early второе getting up означает…|Ранние подъёмы — то, к чему привыкаю|Первое getting показывает привыкание, второе входит в getting up early — «рано вставать».|Ещё один отдельный процесс привыкания|Второе getting up относится к подъёмам, а не к приобретению привычки.|Прежнюю жизнь, которая закончилась|Здесь рассказываем о текущем привыкании к ранним подъёмам.
+    Можно ли после любого to всегда ставить глагол без изменений?|Нет, сначала нужно понять готовую связку|Used to work — прежняя жизнь. Am used to working — привычное действие. Сборки разные.|Да, поэтому am used to work всегда правильно|Для «привык работать» нужно am used to working.|Нет, после любого to всегда нужно окончание -ing|В used to work про прежнюю жизнь глагол work остаётся без изменений.
+  `),
+  'u-forms':usedToQuestions(`
+    Раньше я не работал здесь. I didn’t ___ work here.|use to|После didn’t для прежней жизни пишем use to без последней d.|used to|В этой учебной сборке после didn’t нужно use to.|am used to|Didn’t am used to так не собирается.
+    Ты раньше жил здесь? Did you use to ___ here?|live|После use to в вопросе о прежней жизни нужен live без изменений.|living|Living используется в связках про привычное или привыкание.|lived|После did и use to здесь нужен live.
+    Я так и не привык к холоду. I didn’t get ___ the cold.|used to|В связке get used to сохраняем used целиком.|use to|Здесь did относится к get. Слова used to не меняем.|using to|Get using to так не передаёт «привыкнуть».
+    Уже привык к шуму? ___ you used to the noise?|Are|Спрашиваем о привычном сейчас через Are you used to.|Do|Do перед you used to the noise здесь не подходит.|Did|Для вопроса через Did нужно get: Did you get used to the noise?
+    Ты освоился с новым местом? ___ you get used to the new place?|Did|Did задаёт вопрос о произошедшем привыкании. Get остаётся без изменений.|Are|Are you get used to так не собирается.|Were|Для процесса в прошлом было бы Were you getting used to…?
+    Мы не привыкли к этому. We are ___ used to it.|not|Not ставим после are. Другой помощник не нужен.|don’t|Don’t к are не добавляем.|didn’t|Didn’t are used to так не собирается.
+    Он тогда не привыкал к графику. He ___ getting used to the schedule.|wasn’t|С he в прошлом берём was not, можно сократить wasn’t.|didn’t|Didn’t перед getting здесь не подходит.|weren’t|С he нужна форма wasn’t.
+    Ты к этому привыкнешь? Will you ___ used to it?|get|После will you берём get без изменений.|got|После will нужна форма get.|getting|Для будущего процесса понадобилось бы be getting.
+    Первую неделю ты будешь привыкать? Will you ___ getting used to it during your first week?|be|После will you ставим be, затем getting used to.|are|После will здесь нужен be.|do|Will you do getting used to так не собирается.
+    Выбери правильно собранную пару вопросов.|Did you use to work here? / Did you get used to the noise?|В первой фразе use to после did. Во второй get после did, а used to сохраняем.|Did you used to work here? / Did you got used to the noise?|В учебном написании после did нужны use to в первой фразе и get во второй.|Are you use to work here? / Do you am used to the noise?|Для прежней жизни нужен Did you use to work. Для привычного сейчас — Are you used to the noise?
+  `)
+};
+
+const QUIZ_USED_TO = usedToQuestions(`
+  Футбол — часть прежней жизни. I used to ___ football.|play|После used to про прежнее занятие нужен play без изменений.|playing|В этой связке нужен play, а не playing.|played|Used to уже задаёт прежнюю привычку. Глагол play не меняем.
+  Ночная работа уже привычна. I am used to ___ at night.|working|Working объясняет, к какому действию привык. Getting здесь нет, процесс привыкания не показываем.|work|Для этой связки нужен working с окончанием -ing.|worked|Worked здесь не подходит.
+  Я освоился с новым графиком. I ___ used to it.|got|Выделяем произошедшее привыкание: got used to.|did|Did used to it так не собирается.|getted|Форма get для прошлого — got.
+  Сейчас я ещё привыкаю. I am ___ used to it.|getting|Getting показывает процесс привыкания.|get|После am нужен getting.|got|Am got так не собирается.
+  Раньше я не пил кофе. I didn’t ___ drink coffee.|use to|После didn’t в этой связке пишем use to без последней d.|used to|В учебной форме после didn’t используем use to.|am used to|Didn’t am used to не подходит.
+  Ты привык к шуму? Did you ___ used to the noise?|get|После did берём get, а used to оставляем целиком.|got|После did нужна форма get.|getting|Для этой сборки нужен get без окончания -ing.
+  Ты к этому ещё привыкаешь? ___ you getting used to it?|Are|Are выходит перед you. Getting used to показывает процесс.|Do|В этой сборке вопрос задаёт are.|Did|Про прошлый процесс было бы Were you getting used to it?
+  Тогда мы привыкали жить одни. We ___ getting used to living alone.|were|С we в прошлом берём were.|was|С we нужен were.|did|Did getting used to так не собирается.
+  Первую неделю я буду привыкать. I will ___ getting used to it during my first week.|be|Для будущего процесса используем will be getting used to.|am|После will нужен be.|was|Was не подходит после will.
+  Что показывает процесс привыкания в I’m getting used to working at night?|Getting|Getting — привыкаю. Working — к чему привыкаю.|Working|Working называет работу по ночам. Процесс привыкания показывает getting.|To|To само по себе не показывает процесс.
+  I used to work with him означает, что общаться с ним теперь запрещено?|Нет, изменилась названная работа, а не обязательно всё общение|Used to не сообщает о таком запрете и не определяет всё будущее человека.|Да, иначе нельзя использовать used to|Можно больше не работать вместе и продолжать общаться.|Нет, потому что фраза про текущую работу|Она относится к прежней работе.
+  Где говорится об уже привычном сейчас?|I’m used to the new schedule.|Am used to сообщает, что график уже привычен.|I’m getting used to the new schedule.|Здесь привыкание ещё идёт.|I used to have a different schedule.|Это прежний график, а не сообщение о привычности нынешнего.
+`);

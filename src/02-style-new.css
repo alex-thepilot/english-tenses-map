@@ -15,7 +15,6 @@
 }
 .tabs button[aria-selected="true"] .course-cta__label::after,
 .tabs-more__button[data-current="true"] .course-cta__label::after { transform: scaleX(1); }
-.tabs-more .tabs-more__button[aria-expanded="true"] .tabs-more__chevron { transform: rotate(180deg); }
 .tabs-more__menu {
   position: absolute; top: calc(100% + 10px); right: 0; z-index: 90;
   width: min(300px, calc(100vw - 28px)); padding: 7px; border-radius: 17px;

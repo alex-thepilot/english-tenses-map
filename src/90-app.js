@@ -191,10 +191,12 @@ ASPECTS.forEach(a => {
 mx.innerHTML = mxHTML;
 
 function parts(t) {
+  if (t.id === 'present-simple') return ['', 'глагол; с he / she / it добавляем окончание -s'];
+  if (t.id === 'past-simple') return ['', 'к глаголу добавляем окончание -ed; у неправильных берём вторую форму'];
   const aux = { past: { simple: 'did', continuous: 'was / were', perfect: 'had', perfectcont: 'had been' },
                 present: { simple: 'do / does', continuous: 'am / is / are', perfect: 'have / has', perfectcont: 'have / has been' },
                 future: { simple: 'will', continuous: 'will be', perfect: 'will have', perfectcont: 'will have been' } };
-  const form = { simple: 'V', continuous: 'V-ing', perfect: 'V3', perfectcont: 'V-ing' };
+  const form = { simple: 'глагол без изменений', continuous: 'глагол с окончанием -ing', perfect: 'третья форма глагола', perfectcont: 'глагол с окончанием -ing' };
   return [aux[t.zone][t.aspect], form[t.aspect]];
 }
 
@@ -211,7 +213,7 @@ function showCell(id) {
       <div class="ex">${t.ex[0].en}<i>${t.ex[0].ru}</i></div>
     </div>
     <div class="build">
-      <span class="aux">${aux}</span><span class="plus">+</span><span>${form}</span>
+      ${aux ? `<span class="aux">${aux}</span><span class="plus">+</span>` : ''}<span>${form}</span>
       <a href="#${t.id}">Разобрать →</a>
     </div>`;
   mx.querySelectorAll('.mx-c').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
@@ -829,6 +831,139 @@ gBuild.addEventListener('click', event => {
 });
 renderNegationBuilder(gBuild.querySelector('[aria-pressed="true"]'));
 
+renderRoadmap('f-road', FUTURE_PLAN_LEVELS, FUTURE_PLAN_STATIONS, {
+  pid:'f', drills:FUTURE_PLAN_DRILLS, kindLabel:item=>item.short, figure:()=>''
+});
+renderDuels('fDuels', FUTURE_PLAN_DUELS);
+makeQuiz(document.getElementById('fQuiz'), QUIZ_FUTURE_PLAN, {title:'Вопрос'});
+
+const fBuild = document.getElementById('fBuild');
+function renderFuturePlanBuilder() {
+  const kind = fBuild.querySelector('[data-future-kind][aria-pressed="true"]').dataset.futureKind;
+  const form = fBuild.querySelector('[data-future-form][aria-pressed="true"]').dataset.futureForm;
+  const question = form === 'q';
+  const negative = form === 'n';
+  const row = [];
+  if (question) row.push(['aux',kind === 'plan' ? 'Are' : 'Will'],['subj','you']);
+  else row.push(['subj','I'],['aux',kind === 'plan' ? 'am' : 'will']);
+  if (negative) row.push(['neg','not']);
+  if (kind === 'process') row.push(['aux','be']);
+  row.push(['verb',kind === 'will' ? 'fly' : 'flying'],['rest','to Moscow']);
+  if (kind === 'process') row.push(['rest','at ten']);
+  row.push(['rest','tomorrow'],['end',question ? '?' : '.']);
+  const translations = {
+    will:{p:'Тогда я завтра полечу в Москву.',n:'Я завтра не полечу в Москву.',q:'Ты завтра полетишь в Москву?'},
+    plan:{p:'Я завтра лечу в Москву.',n:'Я завтра не лечу в Москву.',q:'Ты завтра летишь в Москву?'},
+    process:{p:'Завтра в десять я буду лететь в Москву.',n:'Завтра в десять я не буду лететь в Москву.',q:'Завтра в десять ты будешь лететь в Москву?'}
+  };
+  const notes = {
+    will:'Will и глагол без изменений: fly. В подходящем разговоре так выражаем решение, обещание или сообщаем о будущем. Это тоже правильный способ рассказать о завтрашней поездке.',
+    plan:'Am / is / are и глагол с окончанием -ing: flying. Здесь представляем поездку как готовый план. I will fly тоже может быть правильным, но подача будет зависеть от разговора.',
+    process:'Will be и глагол с окончанием -ing: flying. Выбрали десять утра и смотрим, будет ли полёт идти в этот момент. Без такого акцента Future Continuous тоже может сообщать о планах.'
+  };
+  document.getElementById('fBuildRu').textContent = translations[kind][form];
+  document.getElementById('fBuildNote').textContent = notes[kind] +
+    (negative ? ' Not ставим после первого помощника.' : question ? ' В вопросе первый помощник выходит перед you.' : '');
+  flipTrain(document.getElementById('fBuildTrain'),trainHTML(row));
+}
+fBuild.addEventListener('click',event=>{
+  const button = event.target.closest('button[data-future-kind],button[data-future-form]');
+  if (!button) return;
+  const selector = button.hasAttribute('data-future-kind') ? '[data-future-kind]' : '[data-future-form]';
+  fBuild.querySelector(selector+'[aria-pressed="true"]').setAttribute('aria-pressed','false');
+  button.setAttribute('aria-pressed','true');
+  renderFuturePlanBuilder();
+});
+renderFuturePlanBuilder();
+
+renderRoadmap('u-road', USED_TO_LEVELS, USED_TO_STATIONS, {
+  pid:'u',drills:USED_TO_DRILLS,kindLabel:item=>item.short,figure:()=>''
+});
+renderDuels('uDuels',USED_TO_DUELS);
+makeQuiz(document.getElementById('uQuiz'),QUIZ_USED_TO,{title:'Вопрос'});
+
+const uBuild=document.getElementById('uBuild');
+function renderUsedToBuilder() {
+  const mode=uBuild.querySelector('[data-used-mode][aria-pressed="true"]').dataset.usedMode;
+  const form=uBuild.querySelector('[data-used-form][aria-pressed="true"]').dataset.usedForm;
+  const question=form==='q',negative=form==='n';
+  let helper='';
+  if(mode==='past'||mode==='got') helper=question||negative?'did':'';
+  else if(mode==='state'||mode==='now') helper=question?'are':'am';
+  else if(mode==='then') helper=question?'were':'was';
+  else helper='will';
+  const row=question
+    ? [['aux',helper[0].toUpperCase()+helper.slice(1)],['subj','you']]
+    : [['subj','I']];
+  if(!question&&helper)row.push(['aux',helper]);
+  if(negative)row.push(['neg','not']);
+  if(mode==='past')row.push(['verb',helper?'use to':'used to'],['verb','work']);
+  else {
+    if(mode==='got')row.push(['verb',helper?'get':'got']);
+    if(mode==='now'||mode==='then')row.push(['verb','getting']);
+    if(mode==='futureprocess')row.push(['aux','be'],['verb','getting']);
+    if(mode==='futureget')row.push(['verb','get']);
+    row.push(['rest','used to'],['verb','working']);
+  }
+  row.push(['rest','at night']);
+  if(mode==='futureprocess')row.push(['rest','during'],['rest',question?'your first week':'my first week']);
+  row.push(['end',question?'?':'.']);
+  const ru={
+    past:{p:'Раньше я работал по ночам.',n:'Раньше я не работал по ночам.',q:'Ты раньше работал по ночам?'},
+    state:{p:'Я привык работать по ночам: для меня это уже обычно.',n:'Я не привык работать по ночам.',q:'Ты привык работать по ночам?'},
+    got:{p:'Я привык работать по ночам: освоился с этим графиком.',n:'Я так и не привык работать по ночам.',q:'Ты привык работать по ночам?'},
+    now:{p:'Я сейчас привыкаю работать по ночам.',n:'Я сейчас не привыкаю работать по ночам.',q:'Ты сейчас привыкаешь работать по ночам?'},
+    then:{p:'Я тогда привыкал работать по ночам.',n:'Я тогда не привыкал работать по ночам.',q:'Ты тогда привыкал работать по ночам?'},
+    futureprocess:{p:'Первую неделю я буду привыкать работать по ночам.',n:'Первую неделю я не буду привыкать работать по ночам.',q:'Первую неделю ты будешь привыкать работать по ночам?'},
+    futureget:{p:'Я привыкну работать по ночам.',n:'Я не привыкну работать по ночам.',q:'Ты привыкнешь работать по ночам?'}
+  };
+  const notes={
+    past:'Прежняя глава жизни: used to и work без изменений. Это не обещание никогда не возвращаться к ночной работе.',
+    state:'Am used to сообщает, что ночная работа уже привычна. Working объясняет, к чему привык. Getting здесь нет — процесс привыкания не показываем.',
+    got:'Get — как будто получаем привычку. Got used to выделяет, что привыкание произошло. Working называет то, к чему привыкли.',
+    now:'Am getting used to — привычку ещё получаю, то есть привыкаю. Getting показывает само привыкание, working — к чему привыкаю.',
+    then:'Was getting used to — привыкание шло в тот период. С you в вопросе берём were. Закончилось ли привыкание, нужно понять из рассказа.',
+    futureprocess:'Will be getting used to показывает будущий процесс привыкания. Getting — приобретаю привычку, working — ночная работа, к которой привыкаю.',
+    futureget:'Will get used to — привыкну, освоюсь. После will глагол get берём без изменений. Если хотим показать будущий процесс, выбираем will be getting used to.'
+  };
+  let note=notes[mode];
+  if(helper==='did')note+=mode==='past'?' После did пишем use to, без последней d.':' После did берём get без изменений, а used to сохраняем целиком.';
+  else if(negative)note+=' Not ставим после первого помощника.';
+  else if(question)note+=' В вопросе первый помощник выходит перед you.';
+  document.getElementById('uBuildRu').textContent=ru[mode][form];
+  document.getElementById('uBuildNote').textContent=note;
+  flipTrain(document.getElementById('uBuildTrain'),trainHTML(row));
+}
+uBuild.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-used-mode],button[data-used-form]');
+  if(!button)return;
+  const selector=button.hasAttribute('data-used-mode')?'[data-used-mode]':'[data-used-form]';
+  uBuild.querySelector(selector+'[aria-pressed="true"]').setAttribute('aria-pressed','false');
+  button.setAttribute('aria-pressed','true');
+  renderUsedToBuilder();
+});
+renderUsedToBuilder();
+
+renderRoadmap('b-road',ABILITY_LEVELS,ABILITY_STATIONS,{
+  pid:'b',drills:ABILITY_DRILLS,kindLabel:item=>item.short,figure:()=>''
+});
+renderDuels('bDuels',ABILITY_DUELS);
+makeQuiz(document.getElementById('bQuiz'),QUIZ_ABILITY,{title:'Вопрос'});
+const bSceneButtons=document.getElementById('bSceneButtons');
+bSceneButtons.innerHTML=ABILITY_SCENES.map((scene,index)=>`<button type="button" data-ability-scene="${index}" aria-pressed="${index===5}">${scene.label}<i>${scene.hint}</i></button>`).join('');
+function renderAbilityBuilder(index){
+  const scene=ABILITY_SCENES[index];
+  bSceneButtons.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.abilityScene)===index)));
+  document.getElementById('bBuildRu').textContent=scene.ru;
+  document.getElementById('bBuildNote').textContent=scene.note;
+  flipTrain(document.getElementById('bBuildTrain'),trainHTML(scene.row));
+}
+bSceneButtons.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-ability-scene]');
+  if(button)renderAbilityBuilder(Number(button.dataset.abilityScene));
+});
+renderAbilityBuilder(5);
+
 /* ═══════════════════════════════════════════════════════════
    НАВИГАЦИЯ: вкладки, оглавление, меню, точки, прогресс
    ═══════════════════════════════════════════════════════════ */
@@ -959,6 +1094,39 @@ const TABDEF = {
       { id: 'g-duels', n: 'Сравнение фраз', s: 'Два способа и три смысла', e: 'Разбор' },
       { id: 'g-quiz', n: 'Общая проверка', s: '12 заданий', e: 'Тренажёр' },
       { id: 'g-sheet', n: 'Шпаргалка', s: 'Слова с отрицанием и пары связок', e: 'Итог' }
+    ]
+  },
+  futureplans: {
+    panel:'tab-futureplans',toc:'fToc',items:FUTURE_PLAN_STATIONS,total:FUTURE_PLAN_STATIONS.length,
+    nav:[
+      {id:'f-system',n:'Конструктор смысла',s:'Один полёт тремя способами',e:'Старт'},
+      {id:'f-lvl1',n:'Один будущий день',s:'Готовый план, will и процесс',e:'Уровень 1'},
+      {id:'f-lvl2',n:'Собираем фразу',s:'Вопросы, отрицания и границы правила',e:'Уровень 2'},
+      {id:'f-duels',n:'Сравнение способов',s:'Оба варианта могут быть правильными',e:'Разбор'},
+      {id:'f-quiz',n:'Общая проверка',s:'12 заданий вперемешку',e:'Тренажёр'},
+      {id:'f-sheet',n:'Шпаргалка',s:'Решение, план, процесс и расписание',e:'Итог'}
+    ]
+  },
+  usedto:{
+    panel:'tab-usedto',toc:'uToc',items:USED_TO_STATIONS,total:USED_TO_STATIONS.length,
+    nav:[
+      {id:'u-system',n:'Конструктор привычки',s:'Семь смыслов, вопросы и отрицания',e:'Старт'},
+      {id:'u-lvl1',n:'Четыре истории',s:'Прежняя жизнь, привычно, привык, привыкаю',e:'Уровень 1'},
+      {id:'u-lvl2',n:'Собираем фразу',s:'Окончание -ing, вопросы и отрицания',e:'Уровень 2'},
+      {id:'u-duels',n:'Сравнение фраз',s:'Used to work и am used to working',e:'Разбор'},
+      {id:'u-quiz',n:'Общая проверка',s:'12 заданий вперемешку',e:'Тренажёр'},
+      {id:'u-sheet',n:'Шпаргалка',s:'Раньше, привык, привыкаю, буду привыкать',e:'Итог'}
+    ]
+  },
+  ability:{
+    panel:'tab-ability',toc:'bToc',items:ABILITY_STATIONS,total:ABILITY_STATIONS.length,
+    nav:[
+      {id:'b-system',n:'Конструктор смысла',s:'Умею, смогу, уважительная просьба, возможно',e:'Старт'},
+      {id:'b-lvl1',n:'Умею и могу',s:'Can, be able to и прежнее умение',e:'Уровень 1'},
+      {id:'b-lvl2',n:'Просим и предполагаем',s:'Could I have, could you, may и might',e:'Уровень 2'},
+      {id:'b-duels',n:'Сравнение фраз',s:'Три пары с разным смыслом',e:'Разбор'},
+      {id:'b-quiz',n:'Общая проверка',s:'12 заданий вперемешку',e:'Тренажёр'},
+      {id:'b-sheet',n:'Шпаргалка',s:'Возможности, просьбы и предположения',e:'Итог'}
     ]
   },
   passive: {
@@ -1160,7 +1328,7 @@ let done = new Set();
 try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { done = new Set(); }
 
 function paint() {
-  const all = S.concat(T, C, P, D, V, A, M, L, CLOCK_STATIONS, NUMBER_STATIONS, NEGATION_STATIONS);
+  const all = S.concat(T, C, P, D, V, A, M, L, CLOCK_STATIONS, NUMBER_STATIONS, NEGATION_STATIONS, FUTURE_PLAN_STATIONS, USED_TO_STATIONS, ABILITY_STATIONS);
   all.forEach(x => {
     const on = done.has(x.id);
     const st = document.getElementById(x.id);
@@ -1237,6 +1405,9 @@ function tabForHash(h) {
   if (id.startsWith('h-')) return 'clock';
   if (id.startsWith('n-')) return 'numbers';
   if (id.startsWith('g-')) return 'negation';
+  if (id.startsWith('f-')) return 'futureplans';
+  if (id.startsWith('u-')) return 'usedto';
+  if (id.startsWith('b-')) return 'ability';
   if (T.some(t => t.id === id || id.startsWith(t.id + '-')) || id.indexOf('t-') === 0) return 'tenses';
   return null;
 }

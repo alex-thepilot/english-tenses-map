@@ -1,15 +1,15 @@
 const ASPECTS = [
-  { key: 'simple',      name: 'Simple',             core: 'V / V2',            short: 'факт' },
-  { key: 'continuous',  name: 'Continuous',         core: 'be + V-ing',        short: 'процесс' },
-  { key: 'perfect',     name: 'Perfect',            core: 'have + V3',         short: 'результат' },
-  { key: 'perfectcont', name: 'Perfect Continuous', core: 'have been + V-ing', short: 'процесс + счётчик' }
+  { key: 'simple',      name: 'Simple',             core: 'глагол в нужной форме',            short: 'факт' },
+  { key: 'continuous',  name: 'Continuous',         core: 'be + глагол с окончанием -ing',        short: 'процесс' },
+  { key: 'perfect',     name: 'Perfect',            core: 'have + третья форма глагола',         short: 'результат' },
+  { key: 'perfectcont', name: 'Perfect Continuous', core: 'have been + глагол с окончанием -ing', short: 'процесс + счётчик' }
 ];
 
 const T = [
 /* ─────────── УРОВЕНЬ 1 · SIMPLE ─────────── */
 {
   id: 'present-simple', zone: 'present', aspect: 'simple', level: 1, idx: 1,
-  name: 'Present Simple', core: 'V / V-s',
+  name: 'Present Simple', core: 'глагол; с he / she / it — окончание -s',
   thesis: 'Настройки по умолчанию',
   mxEx: 'I drink coffee every morning.',
   tlCap: 'Точки по всей оси: действие верно не «сейчас», а вообще — и в прошлом, и в будущем.',
@@ -33,7 +33,7 @@ const T = [
 },
 {
   id: 'past-simple', zone: 'past', aspect: 'simple', level: 1, idx: 2,
-  name: 'Past Simple', core: 'V2 / V-ed',
+  name: 'Past Simple', core: 'окончание -ed; у неправильных — вторая форма глагола',
   thesis: 'Точка с адресом во времени',
   mxEx: 'I saw him yesterday.',
   tlCap: 'Одна точка в прошлом и вертикальная засечка под ней: у события есть координата, и она названа.',
@@ -57,7 +57,7 @@ const T = [
 },
 {
   id: 'future-simple', zone: 'future', aspect: 'simple', level: 1, idx: 3,
-  name: 'Future Simple', core: 'will + V',
+  name: 'Future Simple', core: 'will + глагол без изменений',
   thesis: 'Решение, принятое прямо сейчас',
   mxEx: "I'll help you.",
   tlCap: 'Точка в будущем и дуга от «сейчас»: решение рождается в момент речи и улетает вперёд.',
@@ -83,7 +83,7 @@ const T = [
 /* ─────────── УРОВЕНЬ 2 · CONTINUOUS ─────────── */
 {
   id: 'present-continuous', zone: 'present', aspect: 'continuous', level: 2, idx: 4,
-  name: 'Present Continuous', core: 'am/is/are + V-ing',
+  name: 'Present Continuous', core: 'am/is/are + глагол с окончанием -ing',
   thesis: 'Прямой эфир',
   mxEx: "Look! It's raining.",
   tlCap: 'Волна вокруг «сейчас»: процесс уже начался, ещё не кончился, и мы видим его в кадре.',
@@ -94,7 +94,7 @@ const T = [
     { kind: 'key', h: 'Почему план — и вдруг Continuous',
       p: 'Потому что договорённость уже существует, она «в календаре», процесс подготовки идёт. Это самый частый способ говорить о личных планах — гораздо чаще, чем <span class="mono">will</span>. Сравните: <span class="mono">The train leaves at 7</span> (расписание, не ваше) и <span class="mono">I\'m leaving at 7</span> (ваша договорённость).' },
     { kind: 'trap', h: 'Ловушка: глаголы состояния',
-      p: 'У некоторых глаголов нет процесса — их нельзя «крутить»: <span class="mono">know, want, like, love, hate, need, believe, understand, remember, mean, belong, seem, cost</span>.<br><span class="mono no">I\'m knowing him</span> → <span class="mono yes">I know him</span><br><b>Проверка:</b> можно ли это делать нарочно, с усилием? «Стараться знать» нельзя — значит, без -ing.<br><b>Хамелеоны:</b> <span class="mono">I\'m thinking about it</span> (обдумываю = процесс), <span class="mono">He\'s being rude</span> (ведёт себя так сейчас, а не всегда такой).' }
+      p: 'У некоторых глаголов нет процесса — их нельзя «крутить»: <span class="mono">know, want, like, love, hate, need, believe, understand, remember, mean, belong, seem, cost</span>.<br><span class="mono no">I\'m knowing him</span> → <span class="mono yes">I know him</span><br><b>Проверка:</b> можно ли это делать нарочно, с усилием? «Стараться знать» нельзя — значит, окончание -ing не добавляем.<br><b>Хамелеоны:</b> <span class="mono">I\'m thinking about it</span> (обдумываю = процесс), <span class="mono">He\'s being rude</span> (ведёт себя так сейчас, а не всегда такой).' }
   ],
   forms: { p: 'I <b>am</b> working<br>he <b>is</b> / we <b>are</b> working', n: 'I\'m not working<br>isn\'t / aren\'t working', q: 'Are you working?<br>Is he working?' },
   markers: ['now', 'right now', 'at the moment', 'currently', 'today', 'this week', 'Look!', 'Listen!'],
@@ -107,7 +107,7 @@ const T = [
 },
 {
   id: 'past-continuous', zone: 'past', aspect: 'continuous', level: 2, idx: 5,
-  name: 'Past Continuous', core: 'was/were + V-ing',
+  name: 'Past Continuous', core: 'was/were + глагол с окончанием -ing',
   thesis: 'Фон, в который врезалось событие',
   mxEx: 'I was walking home when I met Tom.',
   tlCap: 'Длинная волна и вспышка поверх неё: одно тянулось, второе случилось мгновенно.',
@@ -133,7 +133,7 @@ const T = [
 },
 {
   id: 'future-continuous', zone: 'future', aspect: 'continuous', level: 2, idx: 6,
-  name: 'Future Continuous', core: 'will be + V-ing',
+  name: 'Future Continuous', core: 'will be + глагол с окончанием -ing',
   thesis: 'В этот момент завтра я буду в процессе',
   mxEx: "This time tomorrow I'll be flying.",
   tlCap: 'Волна в будущем, пересечённая засечкой: в названный момент процесс уже будет идти.',
@@ -156,7 +156,7 @@ const T = [
 /* ─────────── УРОВЕНЬ 3 · PERFECT ─────────── */
 {
   id: 'present-perfect', zone: 'present', aspect: 'perfect', level: 3, idx: 7,
-  name: 'Present Perfect', core: 'have/has + V3',
+  name: 'Present Perfect', core: 'have/has + третья форма глагола',
   thesis: 'Результат без координаты',
   mxEx: "I've lost my keys.",
   tlCap: 'Пунктирная точка в прошлом (когда — неизвестно) и дуга, которая приводит результат в «сейчас».',
@@ -185,7 +185,7 @@ const T = [
 },
 {
   id: 'past-perfect', zone: 'past', aspect: 'perfect', level: 3, idx: 8,
-  name: 'Past Perfect', core: 'had + V3',
+  name: 'Past Perfect', core: 'had + третья форма глагола',
   thesis: 'Прошлое до прошлого',
   mxEx: 'When I arrived, the train had left.',
   tlCap: 'Две точки в прошлом: дуга показывает, какая из них случилась раньше — порядок слов на это не влияет.',
@@ -198,7 +198,7 @@ const T = [
     { kind: 'plain', h: 'Когда можно не ставить',
       p: 'Если порядок и так очевиден из <span class="mono">before</span> или <span class="mono">after</span>, перфект необязателен: <span class="mono">He left before I arrived.</span> — и так понятно.' },
     { kind: 'plain', h: 'Где ещё встретится',
-      p: 'В сожалениях и нереальном прошлом: <span class="mono">I wish I had studied more.</span> · <span class="mono">If I had known, I would have come.</span> Если освоить <span class="mono">had + V3</span> здесь, третий тип условных перестанет быть отдельной темой.' }
+      p: 'В сожалениях и нереальном прошлом: <span class="mono">I wish I had studied more.</span> · <span class="mono">If I had known, I would have come.</span> Если освоить <span class="mono">had + третья форма глагола</span> здесь, третий тип условных перестанет быть отдельной темой.' }
   ],
   forms: { p: 'I / he / they <b>had</b> (\'d) done<br><i>одна форма на все лица</i>', n: 'hadn\'t done', q: 'Had you done?' },
   markers: ['before', 'after', 'by the time', 'already', 'never before', 'when', 'as soon as'],
@@ -211,7 +211,7 @@ const T = [
 },
 {
   id: 'future-perfect', zone: 'future', aspect: 'perfect', level: 3, idx: 9,
-  name: 'Future Perfect', core: 'will have + V3',
+  name: 'Future Perfect', core: 'will have + третья форма глагола',
   thesis: 'Дедлайн',
   mxEx: "By Friday I'll have finished.",
   tlCap: 'Действие завершается до контрольной засечки: к названному моменту прогресс должен показать сто процентов.',
@@ -234,7 +234,7 @@ const T = [
 /* ─────────── УРОВЕНЬ 4 · PERFECT CONTINUOUS ─────────── */
 {
   id: 'present-perfect-continuous', zone: 'present', aspect: 'perfectcont', level: 4, idx: 10,
-  name: 'Present Perfect Continuous', core: 'have/has been + V-ing',
+  name: 'Present Perfect Continuous', core: 'have/has been + глагол с окончанием -ing',
   thesis: 'Счётчик аптайма',
   mxEx: "I've been learning English for 5 years.",
   tlCap: 'Волна тянется из прошлого в «сейчас», а скобка снизу измеряет её длину — это и есть смысл времени.',
@@ -258,7 +258,7 @@ const T = [
 },
 {
   id: 'past-perfect-continuous', zone: 'past', aspect: 'perfectcont', level: 4, idx: 11,
-  name: 'Past Perfect Continuous', core: 'had been + V-ing',
+  name: 'Past Perfect Continuous', core: 'had been + глагол с окончанием -ing',
   thesis: 'Счётчик, остановленный в прошлом',
   mxEx: 'I had been waiting for an hour.',
   tlCap: 'Тот же счётчик длительности, но отмеряется он не до «сейчас», а до точки в прошлом.',
@@ -279,7 +279,7 @@ const T = [
 },
 {
   id: 'future-perfect-continuous', zone: 'future', aspect: 'perfectcont', level: 4, idx: 12,
-  name: 'Future Perfect Continuous', core: 'will have been + V-ing',
+  name: 'Future Perfect Continuous', core: 'will have been + глагол с окончанием -ing',
   thesis: 'Юбилей процесса',
   mxEx: "I'll have been working here for 10 years.",
   tlCap: 'Счётчик отмеряется вперёд: к моменту в будущем процесс будет идти уже названное количество времени.',
@@ -300,20 +300,20 @@ const T = [
 ];
 
 const LEVELS = [
-  { n: 1, title: 'Simple', code: 'V / V2 / will + V', ru: 'Факты',
+  { n: 1, title: 'Simple', code: 'глагол сейчас, в прошлом или после will', ru: 'Факты',
     txt: 'Первый этаж. Здесь живут факты: было, есть, будет. Никаких процессов и результатов — просто «да, это происходит». Три времени, которые покрывают больше половины обычной речи.' },
-  { n: 2, title: 'Continuous', code: 'be + V-ing', ru: 'Процессы',
+  { n: 2, title: 'Continuous', code: 'be + глагол с окончанием -ing', ru: 'Процессы',
     txt: 'Добавляем «полоску загрузки». Действие не просто есть — оно <b>идёт</b> в конкретный момент. Формула одна на все три времени, меняется только форма глагола <span class="mono">be</span>: was / am / will be.' },
-  { n: 3, title: 'Perfect', code: 'have + V3', ru: 'Результаты',
+  { n: 3, title: 'Perfect', code: 'have + третья форма глагола', ru: 'Результаты',
     txt: 'Самый важный этаж и самый непривычный для русского уха. Perfect смотрит не на само действие, а на <b>результат к какому-то моменту</b>. Меняется только форма <span class="mono">have</span>: had / have / will have.' },
-  { n: 4, title: 'Perfect Continuous', code: 'have been + V-ing', ru: 'Процесс + счётчик',
+  { n: 4, title: 'Perfect Continuous', code: 'have been + глагол с окончанием -ing', ru: 'Процесс + счётчик',
     txt: 'Верхний этаж — и он проще, чем кажется: это Perfect, к которому прикрутили секундомер. Не «сколько сделано», а <b>сколько времени это длится</b>. Дальше учить нечего, система закрывается.' }
 ];
 
 /* ═══════════════ ЛЕГЕНДА АСПЕКТОВ В ГЕРОЕ ═══════════════ */
 const LEG = [
-  { z: 'present', t: 'Simple', c: 'V / V2', p: 'Просто факт. Точка на оси.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><circle class="m-dot" cx="80" cy="34" r="7.5" style="fill:var(--zone)"/>` },
-  { z: 'present', t: 'Continuous', c: 'be + V-ing', p: 'Процесс идёт. Волна.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><defs><clipPath id="lg-${id}"><rect x="30" y="18" width="100" height="32"/></clipPath></defs><g clip-path="url(#lg-${id})"><path class="m-wave flow" style="stroke:var(--zone)" d="${wavePath(6, 156, 34)}"/></g>` },
-  { z: 'present', t: 'Perfect', c: 'have + V3', p: 'Результат к моменту. Дуга.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><circle class="m-ghost" cx="42" cy="34" r="6" style="stroke:var(--zone)"/><path class="m-arc" style="stroke:var(--zone)" d="M 42 22 Q 81 -2 118 16"/><polygon class="m-head" style="fill:var(--zone)" points="113.5,14 122,19 114,26"/><circle class="m-dot" cx="120" cy="34" r="7.5" style="fill:var(--zone)"/>` },
-  { z: 'present', t: 'Perfect Continuous', c: 'have been + V-ing', p: 'Процесс и его счётчик.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><defs><clipPath id="lg-${id}"><rect x="30" y="18" width="90" height="32"/></clipPath></defs><g clip-path="url(#lg-${id})"><path class="m-wave flow" style="stroke:var(--zone)" d="${wavePath(6, 146, 34)}"/></g><path class="m-span" style="stroke:var(--zone)" d="M 30 46 v 6 H 120 v -6"/>` }
+  { z: 'present', t: 'Simple', c: 'глагол в нужной форме', p: 'Просто факт. Точка на оси.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><circle class="m-dot" cx="80" cy="34" r="7.5" style="fill:var(--zone)"/>` },
+  { z: 'present', t: 'Continuous', c: 'be + глагол с окончанием -ing', p: 'Процесс идёт. Волна.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><defs><clipPath id="lg-${id}"><rect x="30" y="18" width="100" height="32"/></clipPath></defs><g clip-path="url(#lg-${id})"><path class="m-wave flow" style="stroke:var(--zone)" d="${wavePath(6, 156, 34)}"/></g>` },
+  { z: 'present', t: 'Perfect', c: 'have + третья форма глагола', p: 'Результат к моменту. Дуга.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><circle class="m-ghost" cx="42" cy="34" r="6" style="stroke:var(--zone)"/><path class="m-arc" style="stroke:var(--zone)" d="M 42 22 Q 81 -2 118 16"/><polygon class="m-head" style="fill:var(--zone)" points="113.5,14 122,19 114,26"/><circle class="m-dot" cx="120" cy="34" r="7.5" style="fill:var(--zone)"/>` },
+  { z: 'present', t: 'Perfect Continuous', c: 'have been + глагол с окончанием -ing', p: 'Процесс и его счётчик.', d: id => `<line class="ax" x1="14" y1="34" x2="146" y2="34"/><defs><clipPath id="lg-${id}"><rect x="30" y="18" width="90" height="32"/></clipPath></defs><g clip-path="url(#lg-${id})"><path class="m-wave flow" style="stroke:var(--zone)" d="${wavePath(6, 146, 34)}"/></g><path class="m-span" style="stroke:var(--zone)" d="M 30 46 v 6 H 120 v -6"/>` }
 ];

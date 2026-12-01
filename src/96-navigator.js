@@ -92,6 +92,24 @@
     'n-big': 'большие числа|составные числа|тысяч*|миллион*|сотни|hundred|thousand|million|152365|152 365',
     'n-order': 'порядковые|второй этаж|второй|first second third|который по счету',
     'n-compound': 'двадцать первый|21st|22nd|23rd|th|окончания чисел|сто первый',
+    'b-can':'умею или могу|can и able to|can meet tomorrow|могу завтра|can tomorrow',
+    'b-able':'be able to|able to|will be able to|want to be able to|might be able to|смогу|хочу уметь',
+    'b-could':'could в прошлом|could и was able to|умел в пять лет|смог открыть дверь|одна удачная попытка',
+    'b-polite':'could i have|could you bring my coat|could you help|не могли бы вы|уважительная просьба|вежливая просьба|незнакомый человек|обращение на вы|можно мне пальто',
+    'b-maybe':'may или might|may и might|may might|could be at home|вероятность без процентов|разрешение или предположение',
+    'b-build':'will can|might can|may not и can’t|may not|cannot|might not|can’t и might not',
+    'u-past':'раньше играл|раньше делал|прежняя жизнь|прежняя привычка|used to play|used to work|did use to|didn’t use to',
+    'u-state':'be used to|am used to|is used to|are used to|was used to|уже привычно|мне привычно|привык сейчас',
+    'u-get':'get used to|got used to|получаем привычку|приобретаем привычку|освоился|привыкнуть|will get used to',
+    'u-process':'be getting used to|getting used to|привыкаю|привыкал|буду привыкать|процесс привыкания|was getting used to|will be getting used to',
+    'u-ending':'used to и окончание|used to work и used to working|getting и working|два окончания ing|к чему привык',
+    'u-forms':'вопросы про привычки|отрицания про привычки|did get used to|didn’t get used to|are you used to|did you use to',
+    'f-plan': 'настоящее в будущем|настоящее для будущих планов|я завтра лечу|present continuous для будущего|present continuous future|билет куплен',
+    'f-two-ways': 'will или present continuous|will и present continuous|оба варианта правильные|два способа о будущем|i will fly|i am flying',
+    'f-process': 'план и процесс|буду лететь|в десять буду лететь|this time tomorrow|future continuous и планы',
+    'f-forms': 'вопросы о планах|отрицания о планах|вопрос настоящее в будущем|отрицание настоящее в будущем|are you flying',
+    'f-context': 'план через год|не только ближайшее будущее|планы и прогнозы|завтрашний план без tomorrow',
+    'f-neighbours': 'план и расписание|собираюсь и договорился|going to или present continuous|рейс вылетает|flight leaves',
     'g-once': 'двойное отрицание|два отрицания|никто не|никогда не|ничего не|я видел никого|never|nobody|nothing|nowhere|no one',
     'g-any': 'any anybody anything anywhere|nobody anybody|nothing anything|после отрицания|not any',
     'g-questions': 'вопросы с отрицанием|отрицательные вопросы|did nobody|ever|когда нибудь',
@@ -112,6 +130,9 @@
     ['clock', 'Время по часам', 'h-hero', 'время по часам|говорить время|называть время|час*|clock|time|время|циферблат*'],
     ['numbers', 'Числа и цифры', 'n-hero', 'числ*|цифр*|numbers|numerals'],
     ['negation', 'Отрицания и связки', 'g-hero', 'отрицани*|связк*|negation|союзы'],
+    ['futureplans', 'Настоящее в будущем', 'f-hero', 'настоящее в будущем|настоящее для будущих планов|готовый план|я завтра лечу|present continuous для будущего|future arrangements'],
+    ['usedto','Used to и привычки','u-hero','used to|юзд ту|юст ту|привычки|привыкание|прежняя глава жизни'],
+    ['ability','Can, could, able to','b-hero','can could able to|can able to may might could|возможности и просьбы|умею смогу можно|сравнить can could may might'],
   ];
   const catalog = [];
   const plainText = value => {
@@ -194,7 +215,9 @@
     const q = normal(query).replace(/\b(where can i find|where do i find|where is|where are|show me)\b/g, ' ');
     const words = tokens(q);
     const forms = [];
-    if (/отрицан|отрицател|\bnegative\b|\bnot\b|n't\b|\b(dont|doesnt|didnt|isnt|arent|wasnt|werent|havent|hasnt|hadnt|wont|wouldnt|couldnt|shouldnt|mustnt|cant)\b|(?:^| )не(?: |$)/u.test(q) ||
+    // Вежливое русское «не могли бы вы» не делает Could you…? отрицанием.
+    const formQuery=q.replace(/(?:^| )не мог(?:ли|ла|ло)? бы(?: |$)/gu,' ');
+    if (/отрицан|отрицател|\bnegative\b|\bnot\b|n't\b|\b(dont|doesnt|didnt|isnt|arent|wasnt|werent|havent|hasnt|hadnt|wont|wouldnt|couldnt|shouldnt|mustnt|cant)\b|(?:^| )не(?: |$)/u.test(formQuery) ||
       words.some(word => wordMatch(word, 'отрицание') || wordMatch(word, 'отрицательный'))) forms.push('n');
     if (/вопрос|спросить|\bquestions?\b|\binterrogative\b/u.test(q) ||
       words.some(word => wordMatch(word, 'вопрос'))) forms.push('q');
@@ -239,8 +262,11 @@
       }
     }
     let tab = null;
-    if (/пассив|страдательн|\bpassive\b/u.test(q)) tab = 'passive';
+    if (/\bused to\b|\buse to\b|привык|привыка|прежн.*жизн/u.test(q)||(!named.length&&/привычк/u.test(q))) tab='usedto';
+    else if (/настоящее (?:в|для) будущ|present continuous.*(?:будущ|future)|(?:will|future simple).*present continuous|план.*(?:отрицан|вопрос)|(?:отрицан|вопрос).*план/u.test(q)) tab = 'futureplans';
+    else if (/пассив|страдательн|\bpassive\b/u.test(q)) tab = 'passive';
     else if (/должен|обязан|\bmust\b|\bshould\b|\bhave to\b/u.test(q)) tab = 'obligation';
+    else if (/\bable to\b|could i have|could you bring|could you help|уважительн.*просьб|вежлив.*просьб|не могли бы|пальто|may (?:и|или) might|will can|might can/u.test(q)) tab='ability';
     else if (/модальн|\bmodal|\bcan\b|\bcould\b|\bmay\b|\bmight\b/u.test(q)) tab = 'modals';
     else if (/\bto be\b|\bbe\b|am is are|was were/u.test(q)) tab = 'sentence';
     else if (/условн|\bconditional|\bif\b/u.test(q)) tab = 'cond';
@@ -301,11 +327,22 @@
         ...item,
         matchedChunks: context.forms.map(kind => item.chunks.filter(chunk =>
           chunkForms(chunk).includes(kind) &&
-          (!context.times.length || formTimes(chunk.text).some(time => context.times.includes(time))))
+          (!context.times.length || context.tab === 'futureplans' || (context.tab==='ability'&&item.id==='b-polite') || formTimes(chunk.text).some(time => context.times.includes(time))))
           .sort((a, b) => Number(b.kind === kind) - Number(a.kind === kind))[0])
       })).filter(item => item.matchedChunks.every(Boolean));
     }
     const kind = context.forms[0];
+    if(context.tab==='ability'){
+      const q=normal(query);
+      const preferred=/could i have|could you|уважител|вежлив|не могли бы|пальто/u.test(q)?'b-polite':/\bable to\b|смогу|хочу уметь/u.test(q)?'b-able':/may|might/u.test(q)?'b-maybe':'b-build';
+      entries.sort((a,b)=>Number(b.id===preferred)-Number(a.id===preferred));
+    }
+    if(context.tab==='usedto'){
+      const q=normal(query);
+      const preferred=/getting|привыка/u.test(q)?'u-process':/\bget\b|\bgot\b|освоил|привыкнуть/u.test(q)?'u-get':/\bbe\b|\bam\b|\bis\b|\bare\b|привычно/u.test(q)?'u-state':/\bused? to\b/u.test(q)?'u-past':'u-forms';
+      entries.sort((a,b)=>Number(b.id===preferred)-Number(a.id===preferred));
+    }
+    if (context.tab === 'futureplans') entries.sort((a,b)=>Number(b.id==='f-forms')-Number(a.id==='f-forms'));
     if (context.tab === 'passive') {
       entries.sort((a, b) => Number(b.id === (kind === 'q' ? 'v-question' : 'v-neg')) -
         Number(a.id === (kind === 'q' ? 'v-question' : 'v-neg')));

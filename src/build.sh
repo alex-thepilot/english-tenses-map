@@ -53,3 +53,4 @@ HEAD
   printf '</body>\n</html>\n'
 } > index.html
 echo "index.html собран: $(wc -c < index.html) байт"
+node src/build-intro.cjs

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Голосовой проводник показывает, как пользоваться Картой английской грамматики: теория, задания, разбор ответов, вкладки и поиск темы.">
+<title>Твой проводник · Карта английской грамматики</title>
+<style>/* INTRO_STYLES */</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="https://alex-thepilot.github.io/english-tenses-map/#home-top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 12 7v14l-12 7-12-7V9Z"/><path d="M10 22V10l6 4 6-4v12m-6-8v10"/></svg><span>Карта английской<br><b>грамматики</b></span></a>
+  <span class="top-label">Знакомство с интерфейсом</span>
+  <a class="skip" href="https://alex-thepilot.github.io/english-tenses-map/#home-top">Пропустить</a>
+</header>
+<main>
+  <section class="tour" aria-label="Как пользоваться методичкой">
+    <aside class="guide">
+      <div class="guide-label">ТВОЙ ГОЛОСОВОЙ ГИД</div>
+      <div class="core" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none"><defs><radialGradient id="core-light"><stop stop-color="#b9ffff"/><stop offset=".2" stop-color="#4edfe8" stop-opacity=".85"/><stop offset="1" stop-color="#37bacd" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="120" cy="120" r="85" fill="url(#core-light)" opacity=".15"/>
+          <g class="ring ring-outer"><circle cx="120" cy="120" r="108" stroke="#295063" stroke-width="1"/><circle cx="120" cy="120" r="105" stroke="#6ce8ed" stroke-width="2" stroke-dasharray="60 18 2 18 10 54"/><path d="M120 4v11m116 105h-11M120 236v-11M4 120h11" stroke="#b2f6f4" stroke-width="2"/></g>
+          <g class="ring ring-inner"><circle cx="120" cy="120" r="89" stroke="#2b6174" stroke-width="8" stroke-dasharray="1 8"/><path d="M49 70a87 87 0 0 1 123-19M190 170a87 87 0 0 1-121 20" stroke="#70f1ed" stroke-width="3"/></g>
+          <g class="ring ring-middle"><circle cx="120" cy="120" r="69" stroke="#3b98a1" stroke-width="1"/><path d="M76 70a67 67 0 0 1 93 98M75 169a67 67 0 0 1-21-83" stroke="#c2ffff" stroke-width="2"/></g>
+          <circle class="core-glow" cx="120" cy="120" r="53" fill="url(#core-light)"/>
+          <path d="m120 93 23 14v26l-23 14-23-14v-26Z" fill="#071e29" stroke="#b2ffff" stroke-width="1.5"/><path d="m107 129 13-22 13 22m-20-5h14" stroke="#c5ffff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="guide-copy"><div class="guide-name">АТЛАС<span>Гид по методичке</span></div><h1>Покажу, как<br>здесь заниматься.</h1><p>На одном примере.<br>Шаг за шагом.</p></div>
+      <div class="voice-status"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="voice-status">Субтитры включены</span></div>
+    </aside>
+
+    <div class="presentation">
+      <div class="screen">
+        <div class="screen-bar"><span class="screen-label">ПОКАЗ МЕТОДИЧКИ</span><span id="step-counter">Шаг 1</span></div>
+        <div class="viewport" id="viewport" aria-label="Демонстрация интерфейса методички">
+          <div class="loading" id="loading">Подготавливаю методичку<span></span></div>
+          <div class="camera" id="camera"><iframe id="course-demo" title="Копия методички для показа" tabindex="-1" aria-hidden="true"></iframe></div>
+          <div class="focus-box" id="focus-box" aria-hidden="true"></div>
+          <div class="demo-pointer" id="demo-pointer" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M3 2v23l6-6 5 10 5-3-5-9 9-1Z"/></svg><i></i></div>
+          <div class="shot-label" id="shot-label">Начнём с главной</div>
+          <div class="intro-start" id="intro-start"><div class="start-signal" aria-hidden="true"></div><span class="start-eyebrow">ТВОЙ ГИД ГОТОВ</span><button type="button" class="start-button" id="watch" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 3 10 7-10 7Z"/></svg>Смотреть со звуком</button><span id="watch-duration">3:01 · Знакомство с методичкой</span></div>
+          <div class="ending" id="ending" hidden><div class="ending-orbit" aria-hidden="true"></div><p>Теперь ты знаешь,<br>с чего начать.</p><span>Понять. Попробовать. Проверить себя.</span><a id="start-button" class="start-button" href="https://alex-thepilot.github.io/english-tenses-map/">Начать</a><button type="button" class="ending-replay" id="ending-replay">Посмотреть ещё раз</button></div>
+        </div>
+      </div>
+      <div class="narration"><div class="narration-meta"><span>АТЛАС</span><span id="scene-title">Давай разберёмся, как всё работает</span></div><p id="caption-text">Привет. Я твой проводник. Сейчас покажу, как пользоваться методичкой, на примере раздела «Времена».</p></div>
+      <div class="player">
+        <div class="player-top"><button class="control play" id="play" type="button" aria-label="Приостановить показ"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="M6 4v12M14 4v12"/></svg><span id="play-label">Пауза</span></button><button class="control" id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h4l5-4v12l-5-4H3Z"/><path id="sound-waves" d="m15 7 4 6m0-6-4 6"/></svg><span id="sound-label">Озвучить</span></button><span class="time"><span id="time-current">0:00</span><span> / </span><span id="time-total"></span></span><button class="control replay" id="replay" type="button" aria-label="Посмотреть сначала"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-1 6M4 2v5h5"/></svg><span>Сначала</span></button></div>
+        <label class="sr-only" for="seek">Позиция экскурсии в секундах</label><input id="seek" class="seek" type="range" min="0" max="150" step="0.1" value="0">
+      </div>
+    </div>
+  </section>
+  <nav class="chapters" id="chapters" aria-label="Шаги знакомства с методичкой"></nav>
+  <details class="transcript"><summary>Текст инструкции</summary><div id="transcript"></div></details>
+  <noscript><p class="no-script">Для показа нужен JavaScript. <a href="https://alex-thepilot.github.io/english-tenses-map/">Открыть методичку</a></p></noscript>
+</main>
+<footer><span>Английский человеческим языком</span><span>Знакомство с методичкой</span></footer>
+<audio id="narration-audio" preload="metadata" hidden aria-hidden="true"></audio>
+<script>const COURSE_DOCUMENT = /* COURSE_DOCUMENT */;</script>
+<script>const NARRATION_DATA = /* NARRATION_DATA */;</script>
+<script>/* INTRO_SCRIPT */</script>
+</body>
+</html>

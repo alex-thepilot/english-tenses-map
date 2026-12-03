@@ -2019,6 +2019,23 @@
 </section>
 </div>
 
+<button type="button" class="course-cta course-notes-button" id="courseNotesButton" aria-controls="courseNotes" aria-expanded="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 7h4M3 12h4M3 17h4M12 8h5M12 12h5M12 16h3"/></svg>
+  <span class="course-cta__label">Мои заметки</span>
+</button>
+<section class="course-notes" id="courseNotes" role="dialog" aria-modal="false" aria-labelledby="courseNotesTitle" hidden>
+  <header class="course-notes__header"><div><h2 id="courseNotesTitle">Мои заметки</h2><p>Записывай так, как понятно тебе.</p></div><button type="button" class="course-notes__close" id="courseNotesClose">Свернуть</button></header>
+  <div class="course-notes__body">
+    <div class="course-notes__topic"><div class="course-notes__topic-row"><label for="courseNotesTopic">Тема заметок</label><button type="button" class="course-notes__expand" id="courseNotesExpand" aria-pressed="false">Развернуть</button></div><select id="courseNotesTopic"></select></div>
+    <label class="course-notes__label" for="courseNotesText">Твои записи</label>
+    <textarea id="courseNotesText" class="course-notes__text" rows="8" placeholder="Запиши своими словами то, что хочешь запомнить…" spellcheck="true"></textarea>
+    <button type="button" class="course-notes__link" id="courseNotesLink">Добавить ссылку на открытое правило</button>
+    <p class="course-notes__status" id="courseNotesStatus" role="status" aria-live="polite" aria-atomic="true">Записи сохраняются автоматически</p>
+    <div class="course-notes__download"><button type="button" id="courseNotesDownload" disabled>Скачать заметки</button><span>Все записи одним .txt-файлом</span></div>
+    <p class="course-notes__storage">Заметки хранятся в этом браузере на этом устройстве.</p>
+  </div>
+</section>
+
 <button type="button" class="course-cta course-nav-button" id="courseNavigatorButton" aria-controls="courseNavigator" aria-expanded="false" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/>

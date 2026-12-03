@@ -1,0 +1,59 @@
+/* Записная книжка: отдельная страница на каждую тему, общее оформление курса. */
+:root { --notes-dock-gap: max(22px, env(safe-area-inset-bottom)); --notes-panel-bottom: calc(var(--notes-dock-gap) + 116px); }
+.course-notes-button { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: calc(var(--notes-dock-gap) + 58px); z-index: 90; }
+.course-notes-ready .course-nav { bottom: var(--notes-panel-bottom); max-height: calc(100dvh - var(--notes-panel-bottom) - 12px); }
+.course-notes {
+  position: fixed; z-index: 100; right: max(22px, env(safe-area-inset-right));
+  top: calc(var(--header-height, 70px) + 12px); bottom: var(--notes-panel-bottom);
+  width: min(400px, calc(100vw - 28px)); min-height: 0;
+  display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px;
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow); overflow: hidden;
+  transform: translateX(calc(100% + 28px)); opacity: 0; pointer-events: none;
+  transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.course-notes.is-open { transform: none; opacity: 1; pointer-events: auto; }
+.course-notes__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-shrink: 0; padding: 18px 18px 13px; border-bottom: 1px solid var(--line-soft); }
+.course-notes__header h2 { font: 600 1.1rem/1.35 var(--f-body); margin: 0; }
+.course-notes__header p { margin-top: 5px; font-size: .82rem; line-height: 1.45; color: var(--text-dim); }
+.course-notes__close { flex-shrink: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; font: 500 .81rem/1.35 var(--f-body); color: var(--text-dim); }
+.course-notes__close:hover { color: var(--text); border-color: var(--present); }
+.course-notes__body { display: flex; flex: 1; flex-direction: column; gap: 11px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 13px 18px 17px; }
+.course-notes__topic { flex-shrink: 0; }
+.course-notes__topic-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.course-notes__topic-row label { font-size: .86rem; font-weight: 500; }
+.course-notes__expand { display: none; min-height: 44px; font-size: .8rem; color: var(--present); text-decoration: underline; text-underline-offset: 3px; }
+.course-notes select { appearance: none; width: 100%; min-width: 0; min-height: 44px; padding: 10px 36px 10px 11px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23799390' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; font: 400 16px/1.4 var(--f-body); }
+.course-notes__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.course-notes__text { display: block; flex: 1 0 150px; width: 100%; min-width: 0; min-height: 150px; resize: none; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); color: var(--text); font: 400 16px/1.65 var(--f-body); caret-color: var(--present); }
+.course-notes__text::placeholder { color: var(--text-mute); }
+.course-notes__link { flex-shrink: 0; align-self: flex-start; min-height: 40px; padding: 3px 0; color: var(--present); font: 500 .82rem/1.45 var(--f-body); text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+.course-notes__status { flex-shrink: 0; font-size: .8rem; line-height: 1.5; color: var(--text-dim); }
+.course-notes__status[data-state="saved"] { color: var(--present); }
+.course-notes__status[data-state="error"] { color: var(--bad); }
+.course-notes__download { flex-shrink: 0; display: grid; gap: 5px; }
+.course-notes__download button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--present); border-radius: 9px; background: var(--present); color: var(--bg); font: 600 .94rem/1.4 var(--f-body); }
+.course-notes__download button:hover:not(:disabled) { filter: brightness(1.08); }
+.course-notes__download button:disabled { opacity: .45; cursor: default; }
+.course-notes__download span, .course-notes__storage { font-size: .77rem; line-height: 1.5; color: var(--text-mute); }
+.course-notes input:focus-visible, .course-notes select:focus-visible, .course-notes textarea:focus-visible, .course-notes button:focus-visible { outline: 2px solid var(--present); outline-offset: 2px; }
+.course-notes--compact { top: calc(var(--notes-vv-top, 0px) + 12px); bottom: auto; height: calc(var(--notes-vv-height, 100dvh) - 24px); }
+.course-notes-open.course-notes-compact .course-notes-button, .course-notes-open.course-notes-compact .course-nav-button { visibility: hidden; pointer-events: none; }
+@media (min-width: 1280px) {
+  body.course-notes-open { padding-right: 444px; }
+}
+@media (min-width: 1280px) and (max-width: 1600px) {
+  .course-notes-open .topbar--course .topbar__in { flex-wrap: wrap; gap: 10px 14px; }
+  .course-notes-open .topbar--course .header-tools { margin-left: auto; }
+  .course-notes-open .topbar--course .tab-dock { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 680px) {
+  :root { --notes-dock-gap: max(14px, env(safe-area-inset-bottom)); --notes-panel-bottom: calc(var(--notes-dock-gap) + 112px); }
+  .course-notes-button { right: 14px; bottom: calc(var(--notes-dock-gap) + 56px); padding: 12px 15px; }
+  .course-notes { --notes-sheet-height: min(68dvh, calc(var(--notes-vv-height, 100dvh) - var(--notes-panel-bottom) - 12px)); right: 14px; width: calc(100vw - 28px); height: var(--notes-sheet-height); top: calc(var(--notes-vv-top, 0px) + var(--notes-vv-height, 100dvh) - var(--notes-panel-bottom) - var(--notes-sheet-height)); bottom: auto; transform: translateY(calc(100% + var(--notes-panel-bottom) + 20px)); }
+  .course-notes__header { padding: 14px 14px 11px; }
+  .course-notes__body { padding: 9px 14px 14px; }
+  .course-notes__expand { display: block; }
+  .course-notes--expanded, .course-notes--compact { top: calc(var(--notes-vv-top, 0px) + 12px); height: calc(var(--notes-vv-height, 100dvh) - 24px); }
+  .course-notes--compact .course-notes__expand { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .course-notes { transition: none; } }

@@ -1257,6 +1257,7 @@ function setTab(name, scroll) {
     document.getElementById(TABDEF[k].panel).hidden = (k !== name);
   });
   fillMenu(); paint();
+  document.dispatchEvent(new CustomEvent('course:tabchange', {detail:{tab:name}}));
   if (scroll !== false) window.scrollTo({ top: 0, behavior: motionOK() ? 'smooth' : 'auto' });
 }
 tabBtns.forEach(b => b.addEventListener('click', () => {

@@ -471,6 +471,7 @@
     showLinks(found);
   }
   function setOpen(open, restoreFocus = true) {
+    if (open) document.dispatchEvent(new CustomEvent('course:navigator-open'));
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
     if (open) input.focus({preventScroll: true});

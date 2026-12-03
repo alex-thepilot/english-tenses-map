@@ -81,6 +81,7 @@
     requestAnimationFrame(format);
   }
   window.addEventListener('resize', schedule, {passive: true});
+  window.addEventListener('course:layoutchange', schedule);
   if (document.fonts) {
     document.fonts.ready.then(schedule);
     document.fonts.addEventListener('loadingdone', schedule);

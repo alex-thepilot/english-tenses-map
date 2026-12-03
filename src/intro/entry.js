@@ -23,6 +23,7 @@
   }
   function openIntro(){
     if(opened)return;
+    document.dispatchEvent(new CustomEvent('course:intro-open'));
     previousFocus=document.activeElement;previousOverflow=document.body.style.overflow;
     opened=true;document.documentElement.setAttribute('data-intro-pending','');document.body.style.overflow='hidden';loading.hidden=false;
     if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');

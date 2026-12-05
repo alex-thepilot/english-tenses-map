@@ -1,5 +1,9 @@
 
 /* ═══════════════ ЧЕТЫРЕ ВКЛАДКИ И МЕНЮ «ЕЩЁ» ═══════════════ */
+.topic-practice { display: flex; margin-top: 22px; }
+.topic-practice .course-cta { max-width: 100%; text-decoration: none; }
+.topic-practice .course-cta__label { white-space: normal; }
+
 .tab-dock { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
 .topbar--course.topbar--menu-open { z-index: 110; }
 .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex: 1 1 auto; min-width: 0; }

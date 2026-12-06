@@ -1,4 +1,6 @@
 /* Текст занимает ширину своей колонки, без дополнительных узких ограничений. */
+.hero h1, .home h1, .home h2, .station h3 { line-height: 1.2; }
+.level h2, .sect__head h2 { line-height: 1.25; }
 .sect__head, .st__thesis, .prose, .level p, figcaption,
 .mxout__l p, .bu__note, .home-hero__lead, .home-letter p,
 .home-practice__inner p:last-child, .home-example {
@@ -27,6 +29,37 @@
 
 /* Класс ставится только на фразы, которые целиком помещаются в колонку. */
 .typography-keep { white-space: nowrap; }
+
+/* Схемы с длинными подписями растут вместе с текстом вместо фиксированных SVG-рамок. */
+.tense-decision, .tense-build { padding: clamp(16px, 2.5vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); }
+.tense-decision *, .tense-build * { min-width: 0; }
+.tense-decision__root { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; padding: 14px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 1.05rem; font-weight: 600; line-height: 1.6; text-align: center; }
+.tense-decision__root::after { content: ''; position: absolute; top: 100%; left: 50%; height: 20px; border-left: 1px solid var(--text-mute); }
+.tense-decision__branches { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; margin-top: 40px; }
+.tense-decision__branch, .tense-decision__case { display: flex; flex-direction: column; gap: 12px; }
+.tense-decision__cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: 12px; }
+.tense-decision__label { font-size: .9375rem; line-height: 1.6; color: var(--text-dim); text-align: center; }
+.tense-decision__node { flex: 1; padding: 18px 16px; border: 1px solid var(--zone); border-radius: 14px; background: var(--zone-soft); text-align: center; }
+.tense-decision__node strong { display: block; font: 600 1rem/1.6 var(--f-mono); color: var(--zone); }
+.tense-decision__node p { margin-top: 10px; font: 400 .875rem/1.8 var(--f-mono); color: var(--text-dim); }
+.tense-decision__note { margin-top: 28px; color: var(--text-dim); font-size: 1rem; line-height: 1.7; }
+.tense-build { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(180px, 1fr); align-items: center; gap: 28px; }
+.tense-build__parts { display: grid; gap: 28px; }
+.tense-build__part > .eyebrow { margin-bottom: 12px; }
+.tense-build__mapping { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.tense-build__node { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 1rem; line-height: 1.6; text-align: center; }
+.tense-build__relation { font-size: .9375rem; line-height: 1.7; color: var(--text-dim); text-align: center; }
+.tense-build__value { font-family: var(--f-mono); color: var(--present); border-color: var(--present); }
+.tense-build__result { padding: 22px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.tense-build__answer { margin-top: 12px; font: 500 1.15rem/1.65 var(--f-mono); }
+.tense-build__name { margin-top: 12px; font-size: .875rem; line-height: 1.6; color: var(--text-dim); }
+@media (max-width: 1000px) {
+  .tense-decision__branches, .tense-build { grid-template-columns: minmax(0, 1fr); }
+  .tense-decision__branches { gap: 28px; }
+}
+@media (max-width: 600px) {
+  .tense-decision__cases, .tense-build__mapping { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Полные объяснения форм глагола требуют места вместо коротких обозначений. */
 .verb-form-guide { margin-top: 28px; }
